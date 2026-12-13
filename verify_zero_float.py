@@ -763,12 +763,13 @@ def main() -> int:
     # Check 5: All 6 Exact Integer Primal Separation Witnesses
     verify_vamos_47_86_primal(primals["primal_vamos_47_86"], cs_24)
     verify_s8_min_primal(primals["primal_s8_min_collapse"])
-    verify_ic_primal(primals["primal_sj6_csirmaz"], 6, SJ6_RX, [], [SJ6_TUP], cs_24, Fraction(219, 86))
-    verify_ic_primal(primals["primal_sj11_csirmaz"], 6, SJ11_CORE, SJ11_OUTER, [SJ11_TUP], cs_24, Fraction(219, 86))
     all_15_tups = [tuple(mask_of(set(q) - {x}) for x in q) for q in itertools.combinations(range(6), 4)]
+    all_35_tups = [tuple(mask_of(set(q) - {x}) for x in q) for q in itertools.combinations(range(7), 4)]
+    verify_ic_primal(primals["primal_sj6_csirmaz"], 6, SJ6_RX, [], all_15_tups, cs_24, Fraction(219, 86))
+    verify_ic_primal(primals["primal_sj11_csirmaz"], 6, SJ11_CORE, SJ11_OUTER, all_15_tups, cs_24, Fraction(219, 86))
     star_24 = all_24_perms([STAR_H15])
     verify_ic_primal(primals["primal_sj11_star_alone"], 6, SJ11_CORE, SJ11_OUTER, all_15_tups, star_24, Fraction(28, 11))
-    verify_ic_primal(primals["primal_fig8_csirmaz"], 7, FIG8_CORE, FIG8_OUTER, [FIG8_TUP], cs_24, Fraction(259, 102))
+    verify_ic_primal(primals["primal_fig8_csirmaz"], 7, FIG8_CORE, FIG8_OUTER, all_35_tups, cs_24, Fraction(259, 102))
     print("[PASS] All 6 exact integer primal separation witnesses verified (incl. all 11,052 permuted inequalities of DFZ 2011 + Csirmaz 2013 + Csirmaz 2016 & S8_min 255-mask collapse)")
 
     # Check 6: Explicit Binary (F_2) Vector-Linear Codes
