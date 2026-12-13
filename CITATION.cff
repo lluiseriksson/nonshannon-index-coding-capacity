@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these certificates, binary codes, or Lean 4 proofs, please cite this work."
+type: software
+title: "A Balanced 9-Variable Non-Shannon Inequality, Binary Vector-Linear Codes, and Tighter Capacity Bounds for Sun-Jafar Index Coding"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    email: "editor@airr.science"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+license: MIT
+repository-code: "https://github.com/lluiseriksson/nonshannon-index-coding-capacity"
+date-released: "2026-12-13"

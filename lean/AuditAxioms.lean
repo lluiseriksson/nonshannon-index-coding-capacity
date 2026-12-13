@@ -1,0 +1,18 @@
+import NonShannonIndexCoding
+
+#print axioms NonShannonIndexCoding.star_from_copy_lemma
+#print axioms NonShannonIndexCoding.c163_from_copy_lemma
+#print axioms NonShannonIndexCoding.vamos_ray_star_bound
+#print axioms NonShannonIndexCoding.sj6_gc_nonshannon_converse
+#print axioms NonShannonIndexCoding.sj6_gc_linear_converse
+#print axioms NonShannonIndexCoding.sj11_nonshannon_converse
+#print axioms NonShannonIndexCoding.sj11_linear_converse
+#print axioms NonShannonIndexCoding.fig8_nonshannon_converse
+#print axioms NonShannonIndexCoding.fig8_linear_converse
+#print axioms NonShannonIndexCoding.sj6_gc_f2_achievability
+#print axioms NonShannonIndexCoding.sj11_f2_achievability
+#print axioms NonShannonIndexCoding.fig8_f2_achievability
+#print axioms NonShannonIndexCoding.matus_infinite_family_barrier
+#print axioms NonShannonIndexCoding.vamos_47_86_separates_all_435_csirmaz
+#print axioms NonShannonIndexCoding.s8_min_catalytic_collapse
+#print axioms NonShannonIndexCoding.sj11_star_alone_barrier
