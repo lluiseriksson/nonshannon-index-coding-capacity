@@ -50,11 +50,11 @@ We establish new machine-certified non-Shannon outer bounds and explicit binary 
 5\,\Ing(A,B;C,D) &+ I(A;B\mid C) + 3\,I(A;B\mid D) + 2\,I(A;C\mid B)\\
 &+ 2\,I(B;C\mid A) + 3\,I(A;D\mid B) + 3\,I(B;D\mid A) \ge 0.
 \end{align*}
-On the canonical one-parameter symmetric V\'amos ray $v_\alpha$ interpolating between the half-V\'amos polymatroid ($\alpha=1/2$) and the Ingleton hyperplane ($\alpha=3/5$), inequality~$(\star)$ enforces $\alpha \ge 29/53 \approx 0.547170$, strictly improving upon Zhang--Yeung~($6/11$, $\rho=3$), the entire first infinite family of Mat\'u\v{s}~(2007) for all $s \ge 1$ (which we prove satisfies $\rho_{\mathrm{Mat}}(s) = 3 + (s-1)^2/s \ge 3$), and all $435$ displayed inequalities ($10{,}188$ distinct permutations) of Csirmaz~(2013) Appendix~B (exact primal-dual optimum $47/86 \approx 0.546512$, $\rho = 23/8 = 2.875$, attained by Csirmaz~\#163 / DFZ~\#82). Second, we prove a \emph{catalytic auxiliary-variable collapse}: deleting the single variable $C''$ of \code{S9A} that is never conditioned on in any subsequent copy step collapses the 8-variable copy cone discontinuously from $\alpha = 29/53$ back to $\alpha = 6/11$. Third, applying~$(\star)$ directly to zero-error index coding (allowing arbitrary nonlinear, arbitrary-blocklength, and even randomized encoders) improves the 11-year standing outer bounds across all three Sun--Jafar instances:
-$\Csym(\text{\code{SJ6-GC}}) \le 53/135$ (improving $11/28$ and the Csirmaz-2013 limit $86/219$),
-$\Csym(\text{\code{SJ11}}) \le 298/759$ via \emph{strict two-block synergy} between~$(\star)$ and Csirmaz~\#163 (whereas~$(\star)$ alone stops at $11/28$ and all $10{,}188$ Csirmaz-2013 inequalities stop at $86/219$), and
-$\Csym(\text{\code{SJ-Fig8}}) \le 63/160$ (improving $13/33$ and the Csirmaz-2013 limit $102/259$).
-Fourth, strengthening Sun and Jafar's sufficiently-large-field constructions, we construct explicit binary ($\F_2$) zero-error vector-linear codes with exact left-inverse decoders achieving the linear capacities $5/13$ (\code{SJ6-GC}, \code{SJ11}) and $7/18$ (\code{SJ-Fig8}). Every dual converse, primal separation witness, copy-lemma derivation, and binary code is certified by both a zero-float exact rational verifier and a self-contained pure-\code{Init} Lean~4.36.0 formalization ($16$ audited theorems, zero \code{sorry}, zero \code{native\_decide}, standard axioms only).
+On the canonical one-parameter symmetric V\'amos ray $v_\alpha$ interpolating between the half-V\'amos polymatroid ($\alpha=1/2$) and the Ingleton hyperplane ($\alpha=3/5$), inequality~$(\star)$ enforces $\alpha \ge 29/53 \approx 0.547170$, strictly sharpening the bounds attainable on $v_\alpha$ by Zhang--Yeung~($6/11$, $\rho=3$), the entire first infinite family of Mat\'u\v{s}~(2007) for all $s \ge 1$ (which satisfies $\rho_{\mathrm{Mat}}(s) = 3 + (s-1)^2/s \ge 3$), and the complete union of all three published 4-variable non-Shannon catalogues: DFZ~(2011, 214 entries), Csirmaz~(2013, 435 entries), and Csirmaz~(2016, 264 entries), totaling $913$ published entries and $11{,}052$ distinct permuted inequalities (exact primal-dual optimum $47/86 \approx 0.546512$, $\rho = 23/8 = 2.875$, attained by Csirmaz~\#163 / DFZ~\#82). Second, we prove a \emph{catalytic auxiliary-variable collapse}: deleting the single variable $C''$ of \code{S9A} that is never conditioned on in any subsequent copy step collapses the optimal bound of the resulting 8-variable copy cone on $v_\alpha$ from $\alpha = 29/53$ back to $\alpha = 6/11$. Third, applying~$(\star)$ directly to zero-error index coding (allowing arbitrary nonlinear, arbitrary-blocklength, and even randomized encoders, as well as vanishing-error asymptotic capacity via Fano's inequality) improves the 11-year standing outer bounds across all three Sun--Jafar instances:
+$\Csym(\text{\code{SJ6-GC}}) \le 53/135$ (improving $11/28$ and the published-catalogue core-tuple limit $86/219$),
+$\Csym(\text{\code{SJ11}}) \le 298/759$ via \emph{strict two-block synergy} between~$(\star)$ and Csirmaz~\#163 (whereas~$(\star)$ alone on all 15 four-message core quads stops at $11/28$ and all $11{,}052$ published catalogue inequalities on the core 4-tuple stop at $86/219$), and
+$\Csym(\text{\code{SJ-Fig8}}) \le 63/160$ (improving $13/33$ and the published-catalogue core-tuple limit $102/259$).
+Fourth, strengthening Sun and Jafar's sufficiently-large-field constructions, we exhibit explicit binary ($\F_2$) zero-error vector-linear codes with exact left-inverse decoders achieving the linear capacities $5/13$ (\code{SJ6-GC}, \code{SJ11}) and $7/18$ (\code{SJ-Fig8}). Every dual converse, primal separation witness, copy-lemma derivation, and binary code is certified by both a zero-float exact rational verifier and a self-contained pure-\code{Init} Lean~4.36.0 algebraic formalization ($16$ audited theorems, zero \code{sorry}, zero \code{native\_decide}, standard axioms only), with the complete explicit certificates for $(\star)$, \code{SJ6-GC}, \code{SJ11}, and the binary precoding matrices reproduced verbatim in the appendices.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -67,7 +67,7 @@ Determining whether non-Shannon information inequalities are necessary to charac
 \end{enumerate}
 Eleven years later, \code{SJ6-GC} and \code{SJ11} remain two of the fifteen featured open problems in the Capacity Atlas~\cite{CapacityAtlas2026}, with the 2015 intervals $5/13 \le \Csym \le 11/28$ still standing as the recorded endpoints and their Lean~4 formalization obligations unproved.
 
-Non-Shannon inequalities in four random variables are known to be infinitely many~\cite{Matus2007}, and extensive computer-assisted catalogues have been compiled by Dougherty, Freiling, and Zeger~(DFZ)~\cite{DFZ2011} (214 inequalities) and Csirmaz~\cite{Csirmaz2013,Csirmaz2016} (435 inequalities in Appendix~B of the 2013 preprint and 264 in the 2016 journal version). Recently, Jiang~\cite{Jiang2026} demonstrated on the universal Ingleton score problem that published tables of 4-variable inequalities can miss strictly sharper faces concealed inside the full higher-variable copy-lemma extensions of the very same copy strings.
+Non-Shannon inequalities in four random variables are known to be infinitely many~\cite{Matus2007}, and extensive computer-assisted catalogues have been compiled by Dougherty, Freiling, and Zeger~(DFZ)~\cite{DFZ2011} (214 inequalities) and Csirmaz~\cite{Csirmaz2013,Csirmaz2016} (435 inequalities in Appendix~B of the 2013 preprint and 264 inequalities in Appendix~B of the 2016 journal article). Recently, Jiang~\cite{Jiang2026} demonstrated on the universal Ingleton score problem that published tables of 4-variable inequalities can miss strictly sharper bounds concealed inside higher-variable copy-lemma extensions.
 
 In this work, we uncover an analogous phenomenon for the balanced Ingleton-to-CMI ratio governing V\'amos-type index coding, and we resolve four distinct theoretical and computational questions with complete machine-checked certificates.
 
@@ -77,13 +77,13 @@ Table~\ref{tab:summary} summarizes all capacity bounds and separation benchmarks
 
 \begin{table}[t]
 \centering
-\caption{Summary of exact bounds on the symmetric V\'amos ray $v_\alpha$ (lower bounds on $\alpha$) and the three Sun--Jafar (2015) index-coding benchmarks (upper bounds on zero-error nonlinear symmetric capacity $\Csym$, valid even for randomized encoders, together with exact binary $\F_2$ linear achievability).}
+\caption{Summary of exact bounds on the symmetric V\'amos ray $v_\alpha$ (lower bounds on $\alpha$) and the three Sun--Jafar (2015) index-coding benchmarks (upper bounds on zero-error nonlinear symmetric capacity $\Csym$, valid even for randomized encoders, together with exact binary $\F_2$ linear achievability). The fourth column reports the exact optimum of all $11{,}052$ permuted inequalities across DFZ~(2011), Csirmaz~(2013), and Csirmaz~(2016) applied to the core 4-tuple $Y_{\mathrm{core}}$.}
 \label{tab:summary}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Benchmark & Shannon & ZY / Mat\'u\v{s} ($s\ge 1$) & Csirmaz '13 (435) & \textbf{This Work} & Linear ($\F_2$) \\
+Benchmark & Shannon & ZY / Mat\'u\v{s} ($s\ge 1$) & 3 Catalogues ($913$) & \textbf{This Work} & Linear ($\F_2$) \\
 \midrule
 V\'amos $v_\alpha$ ($\alpha \ge$) & $\frac{1}{2} = 0.500000$ & $\frac{6}{11} \approx 0.545455$ & $\frac{47}{86} \approx 0.546512$ & $\mathbf{\frac{29}{53} \approx 0.547170}$ & $\frac{3}{5} = 0.600000$ \\
 Ratio $\rho = \frac{\sum c_j}{k}$ ($\le$) & $\infty$ & $3.0000$ & $\frac{23}{8} = 2.8750$ & $\mathbf{\frac{14}{5} = 2.8000}$ & $0$ \\
@@ -97,29 +97,29 @@ Ratio $\rho = \frac{\sum c_j}{k}$ ($\le$) & $\infty$ & $3.0000$ & $\frac{23}{8} 
 
 \begin{enumerate}[leftmargin=2em,itemsep=3pt]
   \item \textbf{A new 4-variable non-Shannon inequality $(\star)$ with ratio $\rho = 14/5$ (Theorem~\ref{thm:star}).}
-  From a 9-variable, three-step copy program \code{S9A}, we prove $(\star)$ via an exact integer Farkas certificate ($107$ elemental submodularities, $3$ full-step conditional independences, $32$ copy-marginal equalities, scale $2$, maximum weight $28$, zero monotonicity terms). We prove that $(\star)$ strictly beats Zhang--Yeung~\cite{ZhangYeung1998}, every member of Mat\'u\v{s}'s first infinite family~\cite{Matus2007} ($\forall s \ge 1$, Proposition~\ref{prop:matus}), and all $435$ displayed inequalities ($10{,}188$ distinct permutations) of Csirmaz~(2013) Appendix~B~\cite{Csirmaz2013} (Theorem~\ref{thm:catalog-sep}). We document transparently that \code{S9A} is a variable relabeling of Csirmaz~(2013) entry~\#3's copy string, whose displayed inequality gives only $\rho = 4.0$ ($\alpha = 7/13 < 6/11$); thus $(\star)$ is a previously unrecorded facet of that 9-variable copy cone.
+  From a 9-variable, three-step copy program \code{S9A}, we prove $(\star)$ via an exact integer Farkas certificate ($107$ elemental submodularities, $3$ full-step conditional independences, $32$ copy-marginal equalities, scale $2$, maximum weight $28$, zero monotonicity terms; reproduced verbatim in Appendix~\ref{app:star-cert}). On the symmetric V\'amos ray $v_\alpha$, $(\star)$ strictly sharpens the thresholds of Zhang--Yeung~\cite{ZhangYeung1998}, every member of Mat\'u\v{s}'s first infinite family~\cite{Matus2007} ($\forall s \ge 1$, Proposition~\ref{prop:matus}), and all $913$ entries ($11{,}052$ distinct permutations) across DFZ~(2011)~\cite{DFZ2011}, Csirmaz~(2013)~\cite{Csirmaz2013}, and Csirmaz~(2016)~\cite{Csirmaz2016} (Theorem~\ref{thm:catalog-sep}). Remark~\ref{rem:provenance} documents the exact relation between \code{S9A} (which conditions on 4 variables in Step~3) and the 5-variable conditioning string of Csirmaz~(2013) entry~\#3 / Csirmaz~(2016) entry~\#1 / Jiang~\cite{Jiang2026}, showing that both copy cones imply~$(\star)$.
 
   \item \textbf{Catalytic non-conditioned auxiliary variable collapse (Theorem~\ref{thm:catalytic}).}
-  In \code{S9A}, the second copy step creates a pair $(A', C'')$, yet $C''$ never appears in the conditioning set of the third copy step. Strikingly, deleting $C''$ produces an 8-variable copy program \code{S8\_min} whose optimal bound on $v_\alpha$ collapses discontinuously from $29/53$ all the way back to $6/11$ (Zhang--Yeung), certified by an explicit $255$-integer Shannon polymatroid ($\text{scale}=11$, entries in $[11,35]$).
+  In \code{S9A}, the second copy step creates a pair $(A', C'')$, yet $C''$ never appears in the conditioning set of the third copy step. Strikingly, deleting $C''$ produces an 8-variable copy program \code{S8\_min} whose optimal bound on $v_\alpha$ collapses from $29/53$ back to $6/11$ (Zhang--Yeung), certified by an explicit $255$-integer Shannon polymatroid ($\text{scale}=11$, entries in $[11,35]$, satisfying all $8$ top monotonicities and all $1{,}792$ elemental submodularities).
 
   \item \textbf{Tighter nonlinear converses on all three Sun--Jafar benchmarks and strict two-block synergy on \code{SJ11} (Theorems~\ref{thm:sj6}, \ref{thm:sj11}, and \ref{thm:fig8}).}
-  We establish a generic conditional-polymatroid bridge $g(S) = H(X \mid W_{M \setminus S})$ that holds without assuming deterministic encoding, and certify:
+  We establish a generic conditional-polymatroid bridge $g(S) = H(X \mid W_{M \setminus S})$ that holds without assuming deterministic encoding (keeping $g(\emptyset) \ge 0$ strictly unconstrained in every dual proof), and certify:
   \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
     \item $\Csym(\text{\code{SJ6-GC}}) \le 53/135 < 86/219 < 11/28$ using a single orientation of $(\star)$;
     \item $\Csym(\text{\code{SJ-Fig8}}) \le 63/160 < 102/259 < 13/33$ using a single orientation of $(\star)$;
-    \item \emph{Degeneracy breaking and strict two-block synergy on \code{SJ11}:} while Shannon ($2/5$), Zhang--Yeung/Mat\'u\v{s} ($11/28$), all $10{,}188$ Csirmaz~(2013) inequalities ($86/219$), and Ingleton ($5/13$) assign identical bounds to \code{SJ6-GC} and \code{SJ11}, $(\star)$ breaks this degeneracy: on \code{SJ11}, $(\star)$ alone across all $24$ permutations and all $15$ four-message quads stops at $11/28$ (certified by an exact $65$-integer primal witness; even the full 9-variable cone \code{S9A} stops at $97/247 > 86/219$). Yet coupling one orientation of $(\star)$ with two complementary orientations of Csirmaz~\#163 (\code{C163}, also proved from scratch in 8 variables) breaks both barriers and yields $\Csym(\text{\code{SJ11}}) \le 298/759 < 86/219 < 97/247 < 11/28$, which matches the full unsymmetrized $2048$-mask \code{SJ11} LP and the full coupled copy cones $4\times\text{\code{S9A}} + 4\times\text{\code{C163}}$.
+    \item \emph{Degeneracy breaking and strict two-block synergy on \code{SJ11}:} within the conditional-polymatroid LP with non-Shannon constraints on the core 4-tuple $Y_{\mathrm{core}}$, Shannon ($2/5$), Zhang--Yeung/Mat\'u\v{s} ($11/28$), all $11{,}052$ published catalogue inequalities ($86/219$), and Ingleton ($5/13$) assign identical bounds to \code{SJ6-GC} and \code{SJ11}. Inequality $(\star)$ breaks this degeneracy: on \code{SJ11}, $(\star)$ alone across all $24$ permutations and all $15$ four-message core quads stops at $11/28$ (certified by an exact $65$-integer primal witness; even the full 9-variable copy cone \code{S9A} on $Y_{\mathrm{core}}$ stops at $97/247 > 86/219$). Yet coupling one orientation of $(\star)$ with two complementary orientations of Csirmaz~\#163 (\code{C163}, also proved from scratch in 8 variables) breaks both barriers and yields $\Csym(\text{\code{SJ11}}) \le 298/759 < 86/219 < 97/247 < 11/28$, matching the full unsymmetrized $2048$-mask \code{SJ11} LP with those constraints.
   \end{itemize}
 
   \item \textbf{Explicit binary ($\F_2$) vector-linear achievability codes (Theorem~\ref{thm:binary}).}
-  Sun and Jafar~(2015) proved linear achievability of $5/13$ (\code{SJ6-GC}, \code{SJ11}) and $7/18$ (\code{SJ-Fig8}) via general-position vector spaces over a sufficiently large finite field. We exhibit explicit \emph{binary} ($\F_2$) precoding matrices $V_i$ and exact left-inverse linear decoding matrices $D_r$ satisfying $D_r V_{d_r} = I_k$ and $D_r V_j = 0$ ($\forall j \in \mathcal{I}_r$) over $\F_2$ for all three instances, proving that the binary field itself suffices.
+  Sun and Jafar~(2015) proved linear achievability of $5/13$ (\code{SJ6-GC}, \code{SJ11}) and $7/18$ (\code{SJ-Fig8}) via general-position vector spaces over a sufficiently large finite field. We exhibit explicit \emph{binary} ($\F_2$) precoding matrices $V_i$ (reproduced in full in Section~\ref{sec:binary} and Appendix~\ref{app:f2}) and exact left-inverse linear decoding matrices $D_r$ satisfying $D_r V_{d_r} = I_k$ and $D_r V_j = 0$ ($\forall j \in \mathcal{I}_r$) over $\F_2$ for all three instances, proving that the binary field itself suffices.
 
-  \item \textbf{Four-layer certification and pure-\code{Init} Lean~4.36.0 formalization (Section~\ref{sec:formalization}).}
-  Every theorem in this paper is independently checked by: (i)~a stdlib-only zero-float exact rational verifier with self-AST guard $\mathrm{AST}=(0,0,0,0)$ and $24$ mutated negative controls; (ii)~a \code{pytest -W error} and SymPy cross-consistency suite; (iii)~a pure-\code{Init} Lean~4.36.0 library ($16$ audited theorems, zero external dependencies, zero \code{sorry}, zero \code{native\_decide}, standard axioms only); and (iv)~an independent unsymmetrized HiGHS LP cross-check on the full polymatroid cones. All artifacts are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/nonshannon-index-coding-capacity}.
+  \item \textbf{Four-layer certification and pure-\code{Init} Lean~4.36.0 algebraic formalization (Section~\ref{sec:formalization}).}
+  Every certificate is independently checked by: (i)~a stdlib-only zero-float exact rational verifier with self-AST guard $\mathrm{AST}=(0,0,0,0)$ and $24$ mutated negative controls; (ii)~a \code{pytest -W error} and SymPy cross-consistency suite; (iii)~a pure-\code{Init} Lean~4.36.0 algebraic formalization ($16$ audited theorems, zero external dependencies, zero \code{sorry}, zero \code{native\_decide}, standard axioms only) with an explicit Trusted Computing Base delineation; and (iv)~an independent floating-point HiGHS LP sanity cross-check on the full unsymmetrized polymatroids. All artifacts are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/nonshannon-index-coding-capacity}.
 \end{enumerate}
 
 \section{Preliminaries and the Symmetric V\'amos Ray}\label{sec:prelim}
 
-For $n$ jointly distributed discrete random variables $(X_0,\dots,X_{n-1})$ with Shannon joint entropy $h(S) := H(X_S)$ for $S \subseteq \{0,\dots,n-1\}$ (identifying subsets with bitmasks $m \in \{0,\dots,2^n-1\}$ and setting $h(\emptyset)=0$), the Shannon polymatroid cone $\Gamma_n$ is defined by monotonicity $h(M) \ge h(M \setminus \{i\})$ and elemental submodularity $h(S \cup \{i\}) + h(S \cup \{j\}) - h(S) - h(S \cup \{i,j\}) \ge 0$ for all $i < j$ and $S \cap \{i,j\} = \emptyset$. Let $\overline{\Gamma}_n^*$ denote the closure of the entropic region.
+For $n$ jointly distributed discrete random variables $(X_0,\dots,X_{n-1})$ with Shannon joint entropy $h(S) := H(X_S)$ for $S \subseteq \{0,\dots,n-1\}$ (identifying subsets with bitmasks $m \in \{0,\dots,2^n-1\}$ and setting $h(\emptyset)=0$), the Shannon polymatroid cone $\Gamma_n$ is defined by monotonicity $h(M) \ge h(M \setminus \{i\})$ and elemental submodularity $h(S \cup \{i\}) + h(S \cup \{j\}) - h(S) - h(S \cup \{i,j\}) \ge 0$ for all $i < j$ and $S \cap \{i,j\} = \emptyset$. Let $\Gamma_n^*$ denote the entropic region and $\overline{\Gamma}_n^*$ its topological closure in $\R^{2^n - 1}$.
 
 For four random variables $(A,B,C,D)$ (indexed by bits $0,1,2,3$), the mutual information is $I(X;Y) = h(X)+h(Y)-h(XY)$, the conditional mutual information is $I(X;Y\mid Z) = h(XZ)+h(YZ)-h(XYZ)-h(Z)$, and the Ingleton functional is
 \begin{equation}\label{eq:ing}
@@ -198,15 +198,15 @@ In particular, on the symmetric V\'amos ray $v_\alpha$, inequality~$(\star)$ enf
 \end{theorem}
 
 \begin{proof}
-Apply Lemma~\ref{lem:copy} sequentially along the three copy steps of \code{S9A} to obtain a 9-variable joint entropy function $h \in \Gamma_9$ extending $(A,B,C,D)$. Our exact integer certificate (\path{certs/cert_star_9v.json}, formalized in Lean~4.36.0 as \path{star_from_copy_lemma}) exhibits nonnegative integer weights $w_e \in \Z_{>0}$ on $107$ elemental 9-variable submodularity inequalities (maximum weight $28$, zero monotonicity terms), integer weights $\lambda_1, \lambda_2, \lambda_3 \in \Z$ on the $3$ full-step conditional independence equalities, and integer weights $\mu_r \in \Z$ on $32$ raw copy-step marginal equalities such that the exact polynomial identity
+For any $h \in \Gamma_4^*$, apply Lemma~\ref{lem:copy} sequentially along the three copy steps of \code{S9A} to obtain a 9-variable joint entropy function $h \in \Gamma_9$ extending $(A,B,C,D)$. Our exact integer certificate (\path{certs/cert_star_9v.json}, reproduced completely in Appendix~\ref{app:star-cert} and formalized in Lean~4.36.0 as \path{star_from_copy_lemma}) exhibits positive integer weights $w_e \in \Z_{>0}$ on $107$ elemental 9-variable submodularity inequalities (maximum weight $28$, zero monotonicity terms), integer weights $\lambda_1, \lambda_2, \lambda_3 \in \Z$ on the $3$ full-step conditional independence equalities, and integer weights $\mu_r \in \Z$ on $32$ raw copy-step marginal equalities such that the exact linear identity
 \[
 \sum_{e=1}^{107} w_e\,\mathrm{Submod}_e(h) + \sum_{k=1}^{3} \lambda_k\,\mathrm{CI}_k(h) + \sum_{r=1}^{32} \mu_r\,\mathrm{Marg}_r(h) = 2 \cdot \mathrm{LHS}\eqref{eq:star}
 \]
-holds identically across all $2^9 - 1 = 511$ nonempty masks of $\{0,\dots,8\}$. Since each $\mathrm{Submod}_e(h) \ge 0$, $\mathrm{CI}_k(h) = 0$, and $\mathrm{Marg}_r(h) = 0$, we obtain $2 \cdot \mathrm{LHS}\eqref{eq:star} \ge 0$ and hence~\eqref{eq:star}. Substituting $v_\alpha$ yields $5(5\alpha-3) + 14(2\alpha-1) = 53\alpha - 29 \ge 0$, giving $\alpha \ge 29/53$.
+holds identically across all $2^9 - 1 = 511$ nonempty masks of $\{0,\dots,8\}$. Since each $\mathrm{Submod}_e(h) \ge 0$, $\mathrm{CI}_k(h) = 0$, and $\mathrm{Marg}_r(h) = 0$, we obtain $2 \cdot \mathrm{LHS}\eqref{eq:star} \ge 0$ and hence~\eqref{eq:star} for all $h \in \Gamma_4^*$. Because $\mathrm{LHS}\eqref{eq:star}$ is a continuous linear functional on $\R^{15}$,~\eqref{eq:star} extends immediately to the closure $\overline{\Gamma}_4^*$. Substituting $v_\alpha$ yields $5(5\alpha-3) + 14(2\alpha-1) = 53\alpha - 29 \ge 0$, giving $\alpha \ge 29/53$.
 \end{proof}
 
-\begin{remark}[Provenance and relation to Csirmaz~(2013) and Jiang~(2026)]\label{rem:provenance}
-Relabeling $(A,B,C,D)$ to $(B,D,A,C)$ transforms \code{S9A} into the copy string \code{rs bd:ac; tu cd:abs; v b:acrst}, which is entry~\#3 of Csirmaz~(2013) Appendix~B~\cite{Csirmaz2013} (also entry~\#1 of~\cite{Csirmaz2016} and the copy program of inequality~$R$ in Jiang~\cite{Jiang2026}). Crucially, the inequality displayed at entry~\#3 of~\cite{Csirmaz2013} is $[2;\, 1, 0, 3, 1, 0, 0, 3, 0]$, whose ratio is $\rho = 8/2 = 4.0$ and which yields only $\alpha \ge 7/13 \approx 0.538462 < 6/11$ on $v_\alpha$ (strictly weaker than Zhang--Yeung). In exact parallel to Jiang's~(2026) finding for the universal Ingleton score~\cite{Jiang2026}, projecting the full 9-variable copy cone in the $(A,B;C,D)$ orientation uncovers the strictly sharper facet $(\star)$ with $\rho = 14/5$, which is absent from the published 4-variable inequality lists.
+\begin{remark}[Provenance and exact relation to Csirmaz~(2013, 2016) and Jiang~(2026)]\label{rem:provenance}
+Under the variable relabeling $(A,B,C,D) \mapsto (b,d,a,c)$ (with $(D',C',A',C'',D'') \mapsto (r,s,t,u,v)$), Steps~1 and~2 of \code{S9A} match \code{rs bd:ac; tu cd:abs} in Csirmaz~(2013) Appendix~B entry~\#3~\cite{Csirmaz2013} (also entry~\#1 of~\cite{Csirmaz2016} and the copy string of inequality~$R$ in Jiang~\cite{Jiang2026}). In Step~3, however, Csirmaz~\#3 (\code{v b:acrst}) conditions on the $5$-variable set $\{a,c,r,s,t\}$---which pulls back to $(A,B,D',C',A') = [0,1,4,5,6]$, a program we denote \code{S9D}---whereas our \code{S9A} conditions on the strictly smaller $4$-variable set $(A,B,C',A') = [0,1,5,6]$ (omitting $D'$). Both copy cones independently certify $(\star)$: \code{S9A} gives the sparser certificate above ($107$ submodularities, $32$ marginals, scale $2$), and \code{S9D} likewise proves $(\star)$ (verified independently with $128$ submodularities, $36$ marginals, scale $4$). Crucially, the inequality displayed at entry~\#3 of~\cite{Csirmaz2013} is $[2;\, 1, 0, 3, 1, 0, 0, 3, 0]$, whose ratio is $\rho = 8/2 = 4.0$ ($\alpha \ge 7/13 \approx 0.538462 < 6/11$ on $v_\alpha$). Analogously to Jiang's~(2026) observation for the universal Ingleton score~\cite{Jiang2026}, projecting the full 9-variable copy cone in the $(A,B;C,D)$ orientation uncovers the previously unrecorded valid 4-variable inequality $(\star)$ with $\rho = 14/5$.
 \end{remark}
 
 For self-containedness in our \code{SJ11} synergy theorem below, we also certify Csirmaz~\#163 / DFZ~\#82 directly from scratch in 8 variables.
@@ -219,12 +219,12 @@ Every $h \in \overline{\Gamma}_4^*$ satisfies Csirmaz~\#163 / DFZ~\#82 ($[8;\, 9
 \end{proposition}
 
 \begin{proof}
-Under the $(C \leftrightarrow D)$ relabeling, the 8-variable, three-step copy program $([0,2],[1,3],[4,5])$, $([3],[0,1,4],[6])$, $([3],[0,1,4,6],[7])$ yields an exact integer certificate (\path{certs/cert_c163_8v.json}, formalized in Lean~4.36.0 as \path{c163_from_copy_lemma}) with scale $2$, $83$ elemental submodularities (max weight $46$, zero monotonicities), $3$ full-step CIs, and $25$ copy-marginal equalities verifying $2 \cdot \mathrm{LHS}\eqref{eq:c163} \ge 0$ identically across all $255$ nonempty masks.
+Under the $(C \leftrightarrow D)$ relabeling, the 8-variable, three-step copy program $([0,2],[1,3],[4,5])$, $([3],[0,1,4],[6])$, $([3],[0,1,4,6],[7])$ yields an exact integer certificate (\path{certs/cert_c163_8v.json}, formalized in Lean~4.36.0 as \path{c163_from_copy_lemma}) with scale $2$, $83$ elemental submodularities (max weight $46$, zero monotonicities), $3$ full-step CIs, and $25$ copy-marginal equalities verifying $2 \cdot \mathrm{LHS}\eqref{eq:c163} \ge 0$ identically across all $255$ nonempty masks; continuity extends validity from $\Gamma_4^*$ to $\overline{\Gamma}_4^*$.
 \end{proof}
 
-\subsection{Barriers for Mat\'u\v{s}'s Infinite Family and the Csirmaz~(2013) Catalogue}\label{sec:barriers}
+\subsection{Barriers for Mat\'u\v{s}'s Infinite Family and All Three Published Catalogues}\label{sec:barriers}
 
-\begin{proposition}[Mat\'u\v{s}~(2007) infinite-family barrier]\label{prop:matus}
+\begin{proposition}[Mat\'u\v{s}~(2007) infinite-family barrier on $v_\alpha$]\label{prop:matus}
 For every integer $s \ge 1$, the $s$-th inequality of Mat\'u\v{s}'s first infinite family~\cite[Cor.~3, Eq.~(4)]{Matus2007} (DFZ~\cite[Eq.~(80)]{DFZ2011}),
 \[
 s\,\Ing(A,B;C,D) + \frac{s(s+1)}{2}\,I(A;B\mid C) + \frac{s(s+1)}{2}\,I(A;C\mid B) + I(B;C\mid A) \ge 0,
@@ -233,27 +233,27 @@ has total CMI-to-Ingleton ratio
 \[
 \rho_{\mathrm{Mat}}(s) = \frac{s^2 + s + 1}{s} = 3 + \frac{(s-1)^2}{s} \ge 3,
 \]
-with equality if and only if $s = 1$ (Zhang--Yeung). Consequently, every member ($s \ge 1$) evaluates to $(s-1)^2 \ge 0$ on $11 \cdot v_{6/11}$ and cannot improve $\alpha \ge 6/11$ (nor $11/28$ on \code{SJ6-GC}/\code{SJ11} or $13/33$ on \code{SJ-Fig8}).
+with equality if and only if $s = 1$ (Zhang--Yeung). Consequently, every member ($s \ge 1$) evaluates to $(s-1)^2 \ge 0$ on $11 \cdot v_{6/11}$ and cannot improve $\alpha \ge 6/11$ on $v_\alpha$.
 \end{proposition}
 
 \begin{proof}
 The total CMI weight is $\frac{s(s+1)}{2} + \frac{s(s+1)}{2} + 1 = s^2 + s + 1$, so $(s^2+s+1) - 3s = (s-1)^2 \ge 0$. On $11 \cdot v_{6/11}$, $\Ing = -3$ and every CMI equals $1$, so the left-hand side equals $-3s + (s^2+s+1) = (s-1)^2 \ge 0$. Formalized in Lean~4.36.0 as \path{matus_infinite_family_barrier}.
 \end{proof}
 
-\begin{theorem}[Sharp separation from all $435$ Csirmaz~(2013) inequalities]\label{thm:catalog-sep}
-Across all $435$ entries of Csirmaz~(2013) Appendix~B~\cite{Csirmaz2013} and all $24$ variable permutations ($10{,}188$ distinct inequalities, encompassing the corresponding DFZ~(2011) entries), the minimum ratio is $\rho = 23/8 = 2.875$ (uniquely attained by Csirmaz~\#163 / DFZ~\#82). Specifically, on the scaled symmetric V\'amos ray $86 \cdot v_{47/86}$ ($h_1 = 86$, five circuit pairs $= 133$, non-circuit pair and triples/quad $= 172$):
+\begin{theorem}[Sharp separation from all three published 4-variable catalogues ($913$ entries, $11{,}052$ permutations)]\label{thm:catalog-sep}
+Across the complete union of all three published 4-variable non-Shannon catalogues---all $214$ entries of DFZ~(2011)~\cite{DFZ2011}, all $435$ entries of Csirmaz~(2013) Appendix~B~\cite{Csirmaz2013}, and all $264$ entries of Csirmaz~(2016) Appendix~B~\cite{Csirmaz2016} ($913$ published entries generating $11{,}052$ distinct permuted inequalities)---the minimum ratio is $\rho = 23/8 = 2.875$, attained by DFZ~\#82 / Csirmaz~(2013)~\#163 (while all $264$ entries of Csirmaz~(2016) form a subset of Csirmaz~(2013) with minimum ratio $61/21 \approx 2.904762$ at entry~\#247). Specifically, on the scaled symmetric V\'amos ray $86 \cdot v_{47/86}$ ($h_1 = 86$, five circuit pairs $= 133$, non-circuit pair and triples/quad $= 172$):
 \begin{enumerate}[leftmargin=2em,itemsep=1pt]
-  \item Every permutation of every one of the $435$ Csirmaz~(2013) inequalities evaluates to $\ge 0$;
+  \item Every one of the $11{,}052$ distinct permuted inequalities across all three catalogues evaluates to $\ge 0$;
   \item Inequality~$(\star)$ evaluates to $-3 < 0$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-On $86 \cdot v_{47/86}$, direct check over all $24$ permutations confirms $\Ing \ge -23$ and every CMI $\ge 8$. Every entry $[k; c_1,\dots,c_8]$ of Csirmaz~(2013) Appendix~B satisfies $8\sum_{j=1}^8 c_j \ge 23 k$, whence every permutation evaluates to $\ge -23k + 8\sum c_j \ge 0$. By contrast, $(\star)$ evaluates to $5(-23) + 14(8) = -115 + 112 = -3 < 0$. This separation is formalized in Lean~4.36.0 in \path{BarriersAndPrimals.lean} as \path{vamos_47_86_separates_all_435_csirmaz}.
+On $86 \cdot v_{47/86}$, direct check over all $24$ permutations confirms $\Ing \ge -23$ and every CMI $\ge 8$. Rewriting each DFZ~(2011) entry in Ingleton-plus-CMI form (every DFZ entry has $a = h$, $b \ge a$, $e \ge a$, yielding $k = a$ and $\sum c_j = (b-a)+c+d+(e-a)+f+g+i$), every one of the $913$ entries across all three catalogues satisfies $8\sum_{j=1}^8 c_j \ge 23 k$, whence every permutation evaluates to $\ge -23k + 8\sum c_j \ge 0$. By contrast, $(\star)$ evaluates to $5(-23) + 14(8) = -115 + 112 = -3 < 0$. This separation is verified across all $11{,}052$ permuted inequalities in \path{verify_zero_float.py} and formalized across all $913$ published entries in Lean~4.36.0 (\path{vamos_47_86_separates_all_three_catalogues}).
 \end{proof}
 
-\begin{remark}[Scope of catalogue comparison and higher-variable plateau]
-Our catalogue audit covers all $435$ inequalities of Csirmaz~(2013) Appendix~B (which cross-references the DFZ~(2011) catalogue) and all $s \ge 1$ of Mat\'u\v{s}'s first infinite family; we did not parse the paywalled $264$-entry appendix of~\cite{Csirmaz2016}. In exploratory screening on $v_\alpha$ of over $1{,}500$ additional 9- to 12-variable copy programs (including iterated chains of \code{C163} and \code{S9A}, 3-variable tuple copies, and the full 12-variable $C \leftrightarrow D$ symmetrized mirror of \code{S9A}), every tested program plateaued at $\rho \ge 14/5$ ($\alpha \le 29/53$), suggesting that $\rho = 14/5$ is a remarkably rigid threshold within 9- to 12-variable copy extensions.
+\begin{remark}[Exploratory higher-variable plateau]
+In exploratory LP screening on $v_\alpha$ of over $1{,}500$ additional 9- to 12-variable copy programs (including iterated chains of \code{C163} and \code{S9A}, 3-variable tuple copies, and the full 12-variable $C \leftrightarrow D$ symmetrized mirror of \code{S9A}), every tested program plateaued at $\rho \ge 14/5$ ($\alpha \le 29/53$), suggesting that $\rho = 14/5$ is a notably rigid threshold within 9- to 12-variable copy extensions.
 \end{remark}
 
 \subsection{Catalytic Non-Conditioned Auxiliary Variable Collapse}\label{sec:catalytic}
@@ -265,20 +265,20 @@ Let \code{S8\_min} be the 8-variable copy program obtained from \code{S9A} by de
 \[
 ([3,2],[1,0],[4,5]),\qquad ([0],[1,3,5],[6]),\qquad ([3],[0,1,5,6],[7]).
 \]
-There exists an exact integer polymatroid $h_{\mathrm{S8}} \in \Gamma_8$ (with all $255$ nonempty values in $\{11,\dots,35\}$) that satisfies all $1{,}792$ elemental 8-variable submodularity inequalities, all marginal-invariance and conditional-independence axioms of \code{S8\_min}, and restricts on $\{0,1,2,3\}$ to $11 \cdot v_{6/11}$. Hence deleting the unconditioned variable $C''$ collapses the optimal symmetric V\'amos ray bound discontinuously from $\alpha = 29/53$ ($\rho=14/5$) back to $\alpha = 6/11$ ($\rho=3$, Zhang--Yeung).
+There exists an exact integer polymatroid $h_{\mathrm{S8}} \in \Gamma_8$ (with all $255$ nonempty values in $\{11,\dots,35\}$) that satisfies all $8$ top-level monotonicities (slacks $[0,0,0,0,0,0,4,4]$), all $1{,}792$ elemental 8-variable submodularity inequalities, and all marginal-invariance and conditional-independence axioms of \code{S8\_min}, and restricts on $\{0,1,2,3\}$ to $11 \cdot v_{6/11}$. Since \code{S8\_min} still implies the Zhang--Yeung inequality ($\alpha \ge 6/11$), deleting the unconditioned variable $C''$ collapses the optimal symmetric V\'amos ray bound of the copy cone from $\alpha = 29/53$ ($\rho=14/5$) all the way back to $\alpha = 6/11$ ($\rho=3$).
 \end{theorem}
 
 \begin{proof}
-The explicit $256$-entry integer vector $h_{\mathrm{S8}}$ is archived in \path{certs/primals_exact.json} and embedded as a binary trie in \path{NonShannonIndexCoding/BarriersAndPrimals.lean} (\path{s8_min_catalytic_collapse}), where Lean~4.36.0's kernel verifies all $1{,}792$ submodularities, all three copy steps, and the exact marginal $11 \cdot v_{6/11}$ by decidable evaluation.
+The explicit $256$-entry integer vector $h_{\mathrm{S8}}$ is archived in \path{certs/primals_exact.json} and embedded as a binary trie in \path{NonShannonIndexCoding/BarriersAndPrimals.lean} (\path{s8_min_catalytic_collapse}), where Lean~4.36.0's kernel verifies all $8$ top monotonicities, all $1{,}792$ submodularities, all three copy steps, and the exact marginal $11 \cdot v_{6/11}$ by decidable evaluation.
 \end{proof}
 
-Mechanistically, $C''$ acts as a \emph{structural catalyst}: even without being conditioned on in Step~3, creating $(A', C'')$ jointly in Step~2 enforces marginal equalities coupling subsets of $(A', C'', B, D, C')$ to $(A, C, B, D, C')$ that tighten the 9-variable submodular envelope around $A'$. Indeed, in our raw certificate \path{cert_star_9v.json}, variable $7 = C''$ participates actively in multiple nonzero submodularity and marginal terms despite its absence from Step~3's conditioning set.
+Mechanistically, $C''$ acts as a \emph{structural catalyst}: even without being conditioned on in Step~3, creating $(A', C'')$ jointly in Step~2 enforces marginal equalities coupling subsets of $(A', C'', B, D, C')$ to $(A, C, B, D, C')$ that tighten the 9-variable submodular envelope around $A'$. Indeed, in our raw certificate (Appendix~\ref{app:star-cert}), variable $7 = C''$ participates actively in multiple nonzero submodularity and marginal terms despite its absence from Step~3's conditioning set.
 
-\section{Generic Index-Coding Bridge and Triple World-Record Converses}\label{sec:converses}
+\section{Generic Index-Coding Bridge and Tighter Nonlinear Converses}\label{sec:converses}
 
 \subsection{Index-Coding Entropy Model and Conditional Polymatroid Bridge}\label{sec:bridge}
 
-An index-coding instance on $m$ messages $M = \{0,\dots,m-1\}$ is specified by a finite list of receivers $\mathcal{R} = \{(d_r, \mathcal{I}_r)\}_{r=1}^R$, where receiver~$r$ demands message $W_{d_r}$ ($d_r \in M$), lacks the interferer set $\mathcal{I}_r \subseteq M \setminus \{d_r\}$, and knows all side-information messages $W_{M \setminus (\{d_r\} \cup \mathcal{I}_r)}$. A zero-error index code of symmetric rate $C = u / H(X)$ consists of independent equal-entropy messages $W_0,\dots,W_{m-1}$ with $H(W_T) = |T| u$ ($u > 0$) for all $T \subseteq M$, together with a broadcast random variable $X$ (possibly \emph{randomized}: we do \emph{not} assume $H(X \mid W_M) = 0$) such that every receiver decodes with zero error:
+An index-coding instance on $m$ messages $M = \{0,\dots,m-1\}$ is specified by a finite list of receivers $\mathcal{R} = \{(d_r, \mathcal{I}_r)\}_{r=1}^R$, where receiver~$r$ demands message $W_{d_r}$ ($d_r \in M$), lacks the interferer set $\mathcal{I}_r \subseteq M \setminus \{d_r\}$, and knows all side-information messages $W_{M \setminus (\{d_r\} \cup \mathcal{I}_r)}$. Following Sun and Jafar~\cite{SunJafar2015} and the Capacity Atlas~\cite{CapacityAtlas2026}, a zero-error index code of symmetric rate $C = u / H(X)$ consists of independent equal-entropy messages $W_0,\dots,W_{m-1}$ with $H(W_T) = |T| u$ ($u > 0$) for all $T \subseteq M$, together with a broadcast random variable $X$ (possibly \emph{randomized}: we do \emph{not} assume $H(X \mid W_M) = 0$) such that every receiver decodes with zero error:
 \begin{equation}\label{eq:rx-decode}
 H\bigl(X, W_{M \setminus (\{d_r\} \cup \mathcal{I}_r)}\bigr) = H\bigl(X, W_{M \setminus \mathcal{I}_r}\bigr) \qquad \forall r \in \{1,\dots,R\}.
 \end{equation}
@@ -307,9 +307,13 @@ For any zero-error index code (deterministic or randomized) on $m$ messages with
 All five properties follow directly from Shannon monotonicity and submodularity, message independence $H(W_T)=|T|u$, and~\eqref{eq:rx-decode}, and are formally proved in Lean~4.36.0 for arbitrary $m \in \mathbb{N}$ in \path{IndexCodingBridge.lean} and \path{Converses.lean}.
 \end{proof}
 
+\begin{remark}[Randomized encoders and vanishing-error ($\varepsilon$-error) asymptotic capacity]\label{rem:fano}
+Every converse certificate in Theorems~\ref{thm:sj6}--\ref{thm:fig8} treats $g(\emptyset) = H(X \mid W_M) \ge 0$ as a free nonnegative variable rather than fixing $g(\emptyset) = 0$; indeed, the dual constraint $g(\emptyset) \ge 0$ carries strictly positive weights ($53, 5, 4172, 5, 63, 7$ across the six non-Shannon and Ingleton certificates; see Appendix~\ref{app:converse-certs}), confirming that our converses hold for arbitrary randomized encoders. Furthermore, while the Capacity Atlas~\cite{CapacityAtlas2026} and our formal Lean theorems treat exact zero-error symmetric capacity via~\eqref{eq:rx-decode}, under asymptotic vanishing-error decoding ($P_e^{(n)} \to 0$) Fano's inequality replaces~\eqref{eq:rx-decode} by $H(X, W_{M \setminus (\{d_r\} \cup \mathcal{I}_r)}) - H(X, W_{M \setminus \mathcal{I}_r}) \le \varepsilon_n u$ with $\varepsilon_n \to 0$ (cf.~\cite{SunJafar2015,LangbergEffros2011}). Because every converse proof is a finite integer linear combination of~\eqref{eq:rx-decode} and linear entropy inequalities (valid on $\overline{\Gamma}_4^*$), taking $n \to \infty$ preserves the exact same outer bounds $53/135$, $298/759$, and $63/160$ for vanishing-error asymptotic symmetric capacity.
+\end{remark}
+
 \subsection{The Three Sun--Jafar~(2015) Benchmarks}\label{sec:three-sj}
 
-All three instances share a V\'amos-like 4-message inner diamond $\{W_2,W_3,W_4,W_5\}$ (0-based indices $\{1,2,3,4\}$) with core 4-tuple $S_{\mathrm{core}} = (\{2,3,4\},\, \{1,3,4\},\, \{1,2,4\},\, \{1,2,3\})$, where the non-circuit pair is $(W_3,W_4)$ (whose interferer sets are empty) and $(W_2,W_5)$ are mutual interferers. Figure~\ref{fig:graphs} illustrates the alignment-graph contrast that explains why \code{SJ6-GC} and \code{SJ11} behave identically under all 435 Csirmaz~(2013) inequalities yet split sharply under $(\star)$.
+All three instances share a V\'amos-like 4-message inner diamond $\{W_2,W_3,W_4,W_5\}$ (0-based indices $\{1,2,3,4\}$) with core 4-tuple $S_{\mathrm{core}} = (\{2,3,4\},\, \{1,3,4\},\, \{1,2,4\},\, \{1,2,3\})$ and induced random-variable 4-tuple $Y_{\mathrm{core}} = (X, W_{M \setminus S_k})_{k=0}^3$, where the non-circuit pair is $(W_3,W_4)$ (whose interferer sets are empty) and $(W_2,W_5)$ are mutual interferers. Figure~\ref{fig:graphs} illustrates the alignment-graph contrast that explains why \code{SJ6-GC} and \code{SJ11} behave identically on $Y_{\mathrm{core}}$ under all $11{,}052$ published catalogue inequalities yet split sharply under $(\star)$.
 
 \begin{figure}[t]
 \centering
@@ -367,7 +371,7 @@ All three instances share a V\'amos-like 4-message inner diamond $\{W_2,W_3,W_4,
   \node[font=\scriptsize] at (1.5,-1.25) {$\{2,3\},\{2,4\},\{3,5\},\{4,5\},\{4,7\}$};
 \end{scope}
 \end{tikzpicture}
-\caption{Alignment graphs (solid black edges) and key internal conflicts (dashed red) of the three Sun--Jafar~(2015) benchmarks. In \code{SJ6-GC}, the $W_6$ receivers form a symmetric star centered on $W_3$; in \code{SJ11}, outer receivers attach asymmetrically to opposite sides $(W_1,W_3)$ and $(W_4,W_6)$, causing $(\star)$ alone to saturate at $11/28$ and triggering strict two-block synergy with \code{C163}.}
+\caption{Alignment graphs (solid black edges) and key internal conflicts (dashed red) of the three Sun--Jafar~(2015) benchmarks. In \code{SJ6-GC}, the $W_6$ receivers form a symmetric star centered on $W_3$; in \code{SJ11}, outer receivers attach asymmetrically to opposite sides $(W_1,W_3)$ and $(W_4,W_6)$, causing $(\star)$ alone on all 15 four-message core quads to saturate at $11/28$ and triggering strict two-block synergy with \code{C163}.}
 \label{fig:graphs}
 \end{figure}
 
@@ -380,11 +384,11 @@ For every zero-error (possibly randomized, nonlinear) index code with message en
 \[
 53\,H(X) \ge 135\,u, \qquad\text{hence}\qquad \Csym(\text{\code{SJ6-GC}}) \le \frac{53}{135} \approx 0.392593.
 \]
-Moreover, every linear-encoder code (satisfying Ingleton) obeys $5\,H(X) \ge 13\,u$ ($\Clin \le 5/13$), whereas the entire $435$-entry Csirmaz~(2013) catalogue ($10{,}188$ permutations) admits an exact integer polymatroid witness at $H(X) = 219/86\,u$ ($\Csym = 86/219 \approx 0.392694$).
+Moreover, every linear-encoder code (satisfying Ingleton) obeys $5\,H(X) \ge 13\,u$ ($\Clin \le 5/13$), whereas the conditional-polymatroid LP with all $11{,}052$ permuted inequalities of DFZ~(2011), Csirmaz~(2013), and Csirmaz~(2016)---as well as all $24$ permutations of every member ($s \ge 1$) of Mat\'u\v{s}'s first infinite family---applied to the core 4-tuple $Y_{\mathrm{core}}$ admits an exact integer polymatroid witness at $H(X) = 219/86\,u$ ($\Csym = 86/219 \approx 0.392694$).
 \end{theorem}
 
 \begin{proof}
-Apply Lemma~\ref{lem:bridge} with $m=6$ and a single instance of $(\star)$ on $S_{\mathrm{core}}$ under permutation $(0,3,2,1)$ (weight $1$), combined with $33$ nonnegative polymatroid inequalities and $10$ receiver decoding equations (\path{certs/cert_sj6_converse.json}, exact scale $53$, RHS $135$, max weight $53$; formalized in Lean~4.36.0 as \path{sj6_gc_nonshannon_converse} and \path{sj6_gc_linear_converse}). The Csirmaz~(2013) barrier witness at $219/86$ (scale $86$, max entry $219$) is verified against all $10{,}188$ permutations in \path{verify_zero_float.py}.
+Apply Lemma~\ref{lem:bridge} with $m=6$ and a single instance of $(\star)$ on $Y_{\mathrm{core}}$ under permutation $(0,3,2,1)$ (weight $1$), combined with $33$ nonnegative polymatroid inequalities (including $g(\emptyset)\ge 0$ with weight $53$) and $10$ receiver decoding equations (reproduced verbatim in Table~\ref{tab:cert-sj6}, \path{certs/cert_sj6_converse.json}; formalized in Lean~4.36.0 as \path{sj6_gc_nonshannon_converse} and \path{sj6_gc_linear_converse}). The exact integer separation witness at $219/86$ (scale $86$, max entry $219$) is verified against all $11{,}052$ catalogue inequalities in \path{verify_zero_float.py}, and direct convex-quadratic evaluation on $Y_{\mathrm{core}}$ confirms that every permutation of Mat\'u\v{s}($s$) is strictly positive for all $s \ge 1$ ($\min Q(1) = 1$, $\min (Q(2)-Q(1)) = 9$).
 \end{proof}
 
 \begin{theorem}[Degeneracy breaking and strict two-block synergy for \code{SJ11}]\label{thm:sj11}
@@ -398,16 +402,16 @@ Let \code{SJ11} be the $11$-message multiple-unicast index-coding instance~\cite
   298\,H(X) \ge 759\,u, \qquad\text{hence}\qquad \Csym(\text{\code{SJ11}}) \le \frac{298}{759} \approx 0.392622,
   \]
   and every linear-encoder code obeys $5\,H(X) \ge 13\,u$ ($\Clin \le 5/13$).
-  \item \emph{(Strict two-block synergy)} Neither inequality family alone can achieve $298/759$:
+  \item \emph{(Strict two-block synergy on the conditional-polymatroid LP)} Neither inequality family alone achieves $298/759$ within the core conditional-polymatroid LP:
   \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-    \item All $24$ permutations of $(\star)$ applied across all $15$ four-message core quads admit an exact integer polymatroid witness at $H(X) = 28/11\,u$ ($\Csym = 11/28$), matching Zhang--Yeung (even the full 9-variable copy cone \code{S9A} across all $V_4$ orientations stops at $97/247 \approx 0.392713$);
-    \item All $435$ Csirmaz~(2013) inequalities ($10{,}188$ permutations) admit an exact integer polymatroid witness at $H(X) = 219/86\,u$ ($\Csym = 86/219$).
+    \item All $24$ permutations of $(\star)$ applied across all $15$ four-message core quads ($360$ inequalities) admit an exact integer polymatroid witness at $H(X) = 28/11\,u$ ($\Csym = 11/28$), matching Zhang--Yeung (even the full 9-variable copy cone \code{S9A} on $Y_{\mathrm{core}}$ across all $V_4$ orientations stops at $97/247 \approx 0.392713$);
+    \item All $11{,}052$ permuted inequalities across DFZ~(2011), Csirmaz~(2013), and Csirmaz~(2016), as well as all $24$ permutations of Mat\'u\v{s}'s first infinite family for all $s \ge 1$, applied to $Y_{\mathrm{core}}$ admit an exact integer polymatroid witness at $H(X) = 219/86\,u$ ($\Csym = 86/219$).
   \end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Using Lemma~\ref{lem:bridge} with $m=11$ and $m_{\mathrm{core}}=6$, combining three simultaneous non-Shannon orientations on $S_{\mathrm{core}}$---namely $56\times (\star)_{(0,3,1,2)}$, $13 \times (\text{\code{C163}})_{(3,0,1,2)}$, and $1 \times (\text{\code{C163}})_{(0,3,2,1)}$---together with $21$ polymatroid/outer-receiver inequalities and $6$ core decoding equalities yields the exact integer identity $4172\,H(X) \ge 10626\,u$ (\path{certs/cert_sj11_converse.json}). Dividing by $\gcd(4172, 10626) = 14$ gives $298\,H(X) \ge 759\,u$ (formalized end-to-end in Lean~4.36.0 as \path{sj11_nonshannon_converse} and \path{sj11_linear_converse}). By contrast, pairing only one orientation of $(\star)$ with one orientation of \code{C163} stops at $651/1658 \approx 0.392642$. For part~(2), the exact $65$-integer witness (scale $11$, $H(X)=28/11$) is kernel-verified across all $15 \times 24 = 360$ instances of $(\star)$ in Lean~4.36.0 (\path{sj11_star_alone_barrier}), and the $219/86$ Csirmaz-2013 witness (scale $86$) is verified against all $10{,}188$ permutations in \path{verify_zero_float.py}. Furthermore, an independent unsymmetrized LP on the full $2^{11} = 2048$-mask \code{SJ11} polymatroid confirms $H(X) = 28/11$ for $(\star)$ alone, $219/86$ for \code{C163} alone, and $759/298$ for $(\star)+\text{\code{C163}}$ coupled (\path{scripts/verify_explicit_unsymmetrized.py}).
+Using Lemma~\ref{lem:bridge} with $m=11$ and $m_{\mathrm{core}}=6$, combining three simultaneous non-Shannon orientations on $Y_{\mathrm{core}}$---namely $56\times (\star)_{(0,3,1,2)}$, $13 \times (\text{\code{C163}})_{(3,0,1,2)}$, and $1 \times (\text{\code{C163}})_{(0,3,2,1)}$---together with $21$ polymatroid/outer-receiver inequalities (including $g(\emptyset)\ge 0$ with weight $4172$) and $6$ core decoding equalities yields the exact integer identity $4172\,H(X) \ge 10626\,u$ (reproduced verbatim in Table~\ref{tab:cert-sj11}, \path{certs/cert_sj11_converse.json}). Dividing by $\gcd(4172, 10626) = 14$ gives $298\,H(X) \ge 759\,u$ (formalized in Lean~4.36.0 as \path{sj11_nonshannon_converse} and \path{sj11_linear_converse}). By contrast, pairing only one orientation of $(\star)$ with one orientation of \code{C163} stops at $651/1658 \approx 0.392642$. For part~(2), the exact $65$-integer witness (scale $11$, $H(X)=28/11$) is kernel-verified across all $15 \times 24 = 360$ instances of $(\star)$ in Lean~4.36.0 (\path{sj11_star_alone_barrier}), and the $219/86$ witness (scale $86$) is verified against all $11{,}052$ catalogue inequalities in \path{verify_zero_float.py} and against Mat\'u\v{s}($s$) for all $s \ge 1$ ($\min Q(1) = 1$, $\min(Q(2)-Q(1)) = 9$). Furthermore, an independent unsymmetrized LP on the full $2^{11} = 2048$-mask \code{SJ11} polymatroid confirms $H(X) = 28/11$ for $(\star)$ alone, $219/86$ for \code{C163} alone, and $759/298$ for $(\star)+\text{\code{C163}}$ coupled on $Y_{\mathrm{core}}$ (\path{scripts/verify_explicit_unsymmetrized.py}).
 \end{proof}
 
 \begin{theorem}[New nonlinear converse for \code{SJ-Fig8}]\label{thm:fig8}
@@ -419,16 +423,16 @@ For every zero-error (possibly randomized, nonlinear) index code with message en
 \[
 63\,H(X) \ge 160\,u, \qquad\text{hence}\qquad \Csym(\text{\code{SJ-Fig8}}) \le \frac{63}{160} = 0.393750,
 \]
-and every linear-encoder code obeys $7\,H(X) \ge 18\,u$ ($\Clin \le 7/18$). Meanwhile, all $435$ Csirmaz~(2013) inequalities ($10{,}188$ permutations) admit an exact integer polymatroid witness at $H(X) = 259/102\,u$ ($\Csym = 102/259 \approx 0.393822$).
+and every linear-encoder code obeys $7\,H(X) \ge 18\,u$ ($\Clin \le 7/18$). Meanwhile, the conditional-polymatroid LP with all $11{,}052$ permuted inequalities of DFZ~(2011), Csirmaz~(2013), and Csirmaz~(2016), as well as all $24$ permutations of Mat\'u\v{s}'s first infinite family for all $s \ge 1$, applied to $Y_{\mathrm{core}}$ admits an exact integer polymatroid witness at $H(X) = 259/102\,u$ ($\Csym = 102/259 \approx 0.393822$).
 \end{theorem}
 
 \begin{proof}
-Lemma~\ref{lem:bridge} with $m=12$, $m_{\mathrm{core}}=7$, and a single weight-$1$ copy of $(\star)$ on $S_{\mathrm{core}}$ under permutation $(0,3,2,1)$, combined with $49$ polymatroid/outer-receiver inequalities and $7$ core decoding equations, yields $63\,H(X) \ge 160\,u$ (\path{certs/cert_fig8_converse.json}, formalized in Lean~4.36.0 as \path{fig8_nonshannon_converse} and \path{fig8_linear_converse}). The exact $129$-integer Csirmaz-2013 witness at $259/102$ (scale $102$) is verified against all $10{,}188$ permutations in \path{verify_zero_float.py}.
+Lemma~\ref{lem:bridge} with $m=12$, $m_{\mathrm{core}}=7$, and a single weight-$1$ copy of $(\star)$ on $Y_{\mathrm{core}}$ under permutation $(0,3,2,1)$, combined with $49$ polymatroid/outer-receiver inequalities (including $g(\emptyset)\ge 0$ with weight $63$) and $7$ core decoding equations, yields $63\,H(X) \ge 160\,u$ (\path{certs/cert_fig8_converse.json}, formalized in Lean~4.36.0 as \path{fig8_nonshannon_converse} and \path{fig8_linear_converse}). The exact $129$-integer separation witness at $259/102$ (scale $102$) is verified against all $11{,}052$ catalogue inequalities in \path{verify_zero_float.py} and against Mat\'u\v{s}($s$) for all $s \ge 1$ ($\min Q(1) = 1$, $\min(Q(2)-Q(1)) = 9$).
 \end{proof}
 
 \section{Explicit Binary (\texorpdfstring{$\F_2$}{F2}) Vector-Linear Achievability Codes}\label{sec:binary}
 
-Sun and Jafar~\cite{SunJafar2015} achieved the linear capacities $5/13$ (\code{SJ6-GC}, \code{SJ11}) and $7/18$ (\code{SJ-Fig8}) by assigning vectors in general position over a sufficiently large finite field. We show that the binary field $\F_2$ itself suffices for all three instances, with explicit sparse precoding matrices $V_i \in \F_2^{n \times k}$ and explicit linear left-inverse decoders $D_r \in \F_2^{k \times n}$.
+Sun and Jafar~\cite{SunJafar2015} achieved the linear capacities $5/13$ (\code{SJ6-GC}, \code{SJ11}) and $7/18$ (\code{SJ-Fig8}) by assigning vectors in general position over a sufficiently large finite field. We show that the binary field $\F_2$ itself suffices for all three instances, with explicit precoding matrices $V_i \in \F_2^{n \times k}$ and explicit linear left-inverse decoders $D_r \in \F_2^{k \times n}$.
 
 A binary vector-linear code of rate $k/n$ broadcasts $y = \bigoplus_{i=1}^m V_i w_i \in \F_2^n$ for message vectors $w_i \in \F_2^k$. Receiver $(d_r, \mathcal{I}_r)$ subtracts its known side information to form $y'_r = y \oplus \bigoplus_{j \notin \{d_r\} \cup \mathcal{I}_r} V_j w_j = V_{d_r} w_{d_r} \oplus \bigoplus_{j \in \mathcal{I}_r} V_j w_j$, and outputs $\hat{w}_{d_r} = D_r y'_r$. Zero-error decoding holds for \emph{every} message tuple $(w_1,\dots,w_m) \in (\F_2^k)^m$ whenever
 \begin{equation}\label{eq:f2-cond}
@@ -444,7 +448,7 @@ Over the binary field $\F_2$:
 \end{theorem}
 
 \begin{proof}[Construction and verification]
-Let $e_0, \dots, e_{n-1}$ denote the standard basis of $\F_2^n$.
+Let $e_0, \dots, e_{n-1}$ denote the standard basis of $\F_2^n$. In each case, we first construct the core alignment subspaces analytically using disjoint coordinate blocks and diagonal sums, then select the remaining outer subspace(s) by randomized search over $\F_2$ subject to trivial intersection with their respective interference sums, and finally compute every left-inverse decoder $D_r \in \F_2^{k \times n}$ via exact $\F_2$ Gauss--Jordan elimination on $[V_{d_r} \mid V_{\mathcal{I}_r}]$.
 
 \emph{Case 1: \code{SJ6-GC} and \code{SJ11} ($n=13$, $k=5$ over $\F_2$).}
 Assign the shared 5-message core subspaces by placing $V_2$ and $V_5$ in disjoint coordinate blocks, creating exact $2$-dimensional pairwise alignments for all five diamond edges, and routing $V_1$ along diagonal sums $e_1+e_6$, $e_3+e_8$, $e_4+e_9$ so that $V_1$ avoids both $V_2+V_4$ and $V_4+V_5$ while intersecting $V_3$ in dimension $2$:
@@ -455,7 +459,7 @@ V_3 &= [e_0,\, e_1,\, e_5,\, e_6,\, e_{10}], &
 V_4 &= [e_0,\, e_2,\, e_5,\, e_7,\, e_{11}], \\
 V_1 &= [e_{10},\, e_1+e_6,\, e_{12},\, e_3+e_8,\, e_4+e_9].
 \end{align*}
-One checks immediately that $\dim(V_2+V_5) = 10$ while $\dim(V_a + V_b) = 8$ for all six alignment pairs $(2,3),(2,4),(3,4),(3,5),(4,5),(1,3)$. For \code{SJ11}, setting $V_6 = [e_{11}, e_7, e_{12}, e_8, e_9]$ gives $V_6 \cap (V_2+V_3) = \{0\}$ and $\dim(V_4+V_6) = 8$; each outer message $V_7,\dots,V_{11}$ is then chosen as a $5$-dimensional $\F_2$-complement of its single $8$-dimensional interference sum. For \code{SJ6-GC}, $V_6^{\mathrm{GC}} \in \F_2^{13 \times 5}$ is an explicit binary subspace simultaneously avoiding all four $8$-dimensional interference subspaces $V_1+V_3$, $V_2+V_3$, $V_3+V_4$, and $V_3+V_5$.
+One checks immediately that $\dim(V_2+V_5) = 10$ while $\dim(V_a + V_b) = 8$ for all six alignment pairs $(2,3),(2,4),(3,4),(3,5),(4,5),(1,3)$. For \code{SJ11}, setting $V_6 = [e_{11}, e_7, e_{12}, e_8, e_9]$ gives $V_6 \cap (V_2+V_3) = \{0\}$ and $\dim(V_4+V_6) = 8$; each outer message $V_7,\dots,V_{11}$ is then chosen as an explicit $5$-dimensional $\F_2$-complement of its single $8$-dimensional interference sum (Table~\ref{tab:f2-outer-sj11} in Appendix~\ref{app:f2}). For \code{SJ6-GC}, the explicit binary matrix $V_6^{\mathrm{GC}} \in \F_2^{13 \times 5}$ displayed verbatim in Appendix~\ref{app:f2} simultaneously has trivial intersection with all four $8$-dimensional interference subspaces $V_1+V_3$, $V_2+V_3$, $V_3+V_4$, and $V_3+V_5$ over $\F_2$.
 
 \emph{Case 2: \code{SJ-Fig8} ($n=18$, $k=7$ over $\F_2$).}
 Set $V_2 = [e_0,\dots,e_6]$, $V_5 = [e_7,\dots,e_{13}]$, and align $V_3$ and $V_4$ with $\dim(V_3 \cap V_4) = 4$ so that $V_7$ intersects $V_4$ in dimension $3$ while avoiding $V_3$:
@@ -466,47 +470,55 @@ V_1 &= [e_4, e_5, e_6, e_{14}+e_{11}, e_{15}+e_{12}, e_{16}, e_{17}], &
 V_6 &= [e_{11}, e_{12}, e_{13}, e_{14}+e_4, e_{15}+e_5, e_{16}, e_{17}], \\
 V_7 &= [e_3, e_{10}, e_{15}, e_4, e_5, e_{16}, e_{17}].
 \end{align*}
-Then $\dim(V_3+V_4)=10$, $V_1$ and $V_6$ avoid $V_3+V_4$, $(V_1+V_2)\cap V_5 = \{0\}$, $(V_5+V_6)\cap V_2 = \{0\}$, $V_7 \cap V_3 = \{0\}$, and $\dim(V_4+V_7)=11$; each outer message $V_8,\dots,V_{12}$ is chosen as an explicit $7$-dimensional $\F_2$-complement of its $11$-dimensional interference sum.
+Then $\dim(V_3+V_4)=10$, $V_1$ and $V_6$ avoid $V_3+V_4$, $(V_1+V_2)\cap V_5 = \{0\}$, $(V_5+V_6)\cap V_2 = \{0\}$, $V_7 \cap V_3 = \{0\}$, and $\dim(V_4+V_7)=11$; each outer message $V_8,\dots,V_{12}$ is chosen as an explicit $7$-dimensional $\F_2$-complement of its $11$-dimensional interference sum (Table~\ref{tab:f2-outer-fig8} in Appendix~\ref{app:f2}).
 
-All $29$ explicit binary precoding matrices $V_i$ and all $33$ explicit left-inverse decoding matrices $D_r$ are archived in \path{certs/linear_codes_f2.json}, verified in \path{verify_zero_float.py}, and kernel-proved in Lean~4.36.0 (\path{sj6_gc_f2_achievability}, \path{sj11_f2_achievability}, and \path{fig8_f2_achievability}) via the universal soundness theorem \path{f2_linear_decoder_exact}. Together with the Ingleton linear converses of Theorems~\ref{thm:sj6}--\ref{thm:fig8}, this establishes exact binary linear capacities.
+All $29$ explicit binary precoding matrices $V_i$ and all $33$ explicit left-inverse decoding matrices $D_r$ are archived in \path{certs/linear_codes_f2.json}, verified in \path{verify_zero_float.py}, and kernel-proved in Lean~4.36.0 (\path{sj6_gc_f2_achievability}, \path{sj11_f2_achievability}, and \path{fig8_f2_achievability}) via the universal soundness theorem \path{f2_linear_decoder_exact} for arbitrary message tuples $(w_1,\dots,w_m) \in (\F_2^k)^m$. Together with the Ingleton linear converses of Theorems~\ref{thm:sj6}--\ref{thm:fig8}, this establishes exact binary linear capacities.
 \end{proof}
 
-\section{Four-Layer Certificate and Formalization Architecture}\label{sec:formalization}
+\section{Four-Layer Certificate Architecture and Formalization Scope}\label{sec:formalization}
 
 To guarantee full auditability and zero silent floating-point or translation gaps, every claim in this paper is backed by a four-layer verification stack archived in the public MIT repository \url{https://github.com/lluiseriksson/nonshannon-index-coding-capacity}:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-  \item \textbf{Layer 1a (Zero-Float Exact Rational Verifier):} \path{verify_zero_float.py} uses only the Python standard library (\code{int}/\code{Fraction}), enforces a self-AST zero-float audit $\mathrm{AST} = (0,0,0,0)$ (zero float literals, zero \code{float()} calls, zero true-division operators, zero numerical library imports), independently reconstructs every axiom row and copy bijection from first principles, verifies all dual certificates, all $6$ primal separation witnesses (including all $10{,}188$ permuted Csirmaz~(2013) inequalities), all $33$ binary $\F_2$ left-inverse decoders, and confirms that all $24/24$ adversarially mutated negative controls are rejected.
-  \item \textbf{Layer 1b (\code{pytest -W error} and SymPy Cross-Consistency):} \path{tests/test_sun_jafar_nonshannon.py} cross-checks all rational identities symbolically with SymPy and verifies verbatim consistency between \path{certs/*.json}, the Lean~4 modules, and the numerical claims in this manuscript.
-  \item \textbf{Layer 2 (Pure-\code{Init} Lean~4.36.0 Formalization):} The package \code{NonShannonIndexCoding} compiles under \path{leanprover/lean4:v4.36.0} with \emph{zero external dependencies} (no Mathlib), using a verified fixed-depth binary trie (\code{BinMap}) for $O(|T|\log N)$ kernel-checked polynomial reflection. The audit script \path{lean/audit_check.py} confirms zero occurrences of \code{sorry}, \code{admit}, \code{native\_decide}, or custom axioms across all $9$ Lean files, and verifies via \code{\#print axioms} that all $16$ exported theorems (Table~\ref{tab:lean}) depend solely on the standard Lean axioms \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}.
-  \item \textbf{Layer 3 (Independent Unsymmetrized LP Cross-Check):} \path{scripts/verify_explicit_unsymmetrized.py} independently solves the full unreduced $64$-mask \code{SJ6-GC} and $2048$-mask \code{SJ11} polymatroid LPs via HiGHS, confirming exact agreement ($135/53$, $28/11$, $219/86$, and $759/298$).
+  \item \textbf{Layer 1a (Zero-Float Exact Rational Verifier):} \path{verify_zero_float.py} uses only the Python standard library (\code{int}/\code{Fraction}), enforces a self-AST zero-float audit $\mathrm{AST} = (0,0,0,0)$ (zero float literals, zero \code{float()} calls, zero true-division operators, zero numerical library imports), independently reconstructs every axiom row and copy bijection from first principles, verifies all dual certificates, all $6$ primal separation witnesses (including all $11{,}052$ distinct permuted inequalities of DFZ~2011, Csirmaz~2013, and Csirmaz~2016), all $33$ binary $\F_2$ left-inverse decoders, and confirms that all $24/24$ adversarially mutated negative controls are rejected.
+  \item \textbf{Layer 1b (\code{pytest -W error} and SymPy Cross-Consistency):} \path{tests/test_sun_jafar_nonshannon.py} cross-checks all rational identities symbolically with SymPy, verifies Mat\'u\v{s}($s$) for all $s \ge 1$ on all three Sun--Jafar primal witnesses, confirms positive \code{nonneg(0)} weights across all six converse certificates, and verifies verbatim consistency between \path{certs/*.json}, the Lean~4 modules, and the numerical claims in this manuscript.
+  \item \textbf{Layer 2 (Pure-\code{Init} Lean~4.36.0 Formalization):} The package \path{NonShannonIndexCoding} compiles under \path{leanprover/lean4:v4.36.0} with \emph{zero external dependencies} (no Mathlib), using a verified fixed-depth binary trie (\code{BinMap}) for $O(|T|\log N)$ kernel-checked linear reflection. The audit script \path{lean/audit_check.py} confirms zero occurrences of \code{sorry}, \code{admit}, \code{native\_decide}, or custom axioms across all $9$ Lean files, and verifies via \code{\#print axioms} that all $16$ exported theorems (Table~\ref{tab:lean}) depend solely on the standard Lean axioms \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}.
+  \item \textbf{Layer 3 (Independent Floating-Point Unsymmetrized LP Cross-Check):} \path{scripts/verify_explicit_unsymmetrized.py} solves the full unreduced $64$-mask \code{SJ6-GC} and $2048$-mask \code{SJ11} polymatroid LPs via the floating-point HiGHS solver strictly as an independent sanity cross-check (never entering the certified proof chain), confirming exact agreement ($135/53$, $28/11$, $219/86$, and $759/298$).
 \end{enumerate}
+
+\subsection{Trusted Computing Base and Formalization Scope}\label{sec:tcb}
+
+We delineate explicitly what is kernel-certified inside Lean~4.36.0 versus what resides in the Trusted Computing Base (TCB):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Kernel-certified inside Lean~4.36.0 (algebraic and combinatorial layer):} (a)~the exact $\Z/\Q$ Farkas implications from the 9-variable \code{S9A} and 8-variable \code{C163} copy-lemma axioms plus elemental submodularity to $(\star) \ge 0$ and $\text{\code{C163}} \ge 0$; (b)~Lemma~\ref{lem:bridge} for arbitrary $m \in \mathbb{N}$ and all six rational converse bounds ($53/135$, $5/13$, $298/759$, $5/13$, $63/160$, $7/18$) with $g(\emptyset)\ge 0$ unconstrained; (c)~universal zero-error decoding over $\F_2$ for arbitrary message tuples $(w_1,\dots,w_m) \in (\F_2^k)^m$ across all $33$ receivers; and (d)~the four barrier/separation witnesses (closed-form $\forall s \ge 1$ Mat\'u\v{s} bound, all $913$ catalogue entries on $86\cdot v_{47/86}$, all $8$ top monotonicities + $1{,}792$ submodularities + $3$ copy steps of $h_{\mathrm{S8}}$, and all $360$ instances of $(\star)$ on the $65$-integer \code{SJ11} primal witness).
+  \item \textbf{Trusted Computing Base (outside Lean's kernel):} (a)~the measure-theoretic existence of the Copy Lemma (Lemma~\ref{lem:copy}) and Shannon entropy's membership in $\Gamma_n$ (standard results of discrete probability, not re-formalized from Mathlib measure theory); (b)~topological closure from $\Gamma_4^*$ to $\overline{\Gamma}_4^*$ and Fano's inequality for vanishing-error capacity (Remark~\ref{rem:fano}); (c)~faithful transcription of the three Sun--Jafar index-coding instances~\cite{SunJafar2015,CapacityAtlas2026} and the three published 4-variable inequality catalogues~\cite{DFZ2011,Csirmaz2013,Csirmaz2016} from their source PDFs into \path{certs/*.json}; and (d)~the Lean~4.36.0 kernel itself.
+\end{itemize}
 
 \begin{table}[t]
 \centering
-\caption{Audited theorems in the pure-\code{Init} Lean~4.36.0 formalization (\code{lean/AuditAxioms.lean}). Every theorem uses zero \code{sorry}, zero \code{native\_decide}, and only standard Lean axioms.}
+\caption{Audited pure-\code{Init} Lean~4.36.0 theorems (\code{lean/AuditAxioms.lean}); all use zero \code{sorry}, zero \code{native\_decide}, and standard axioms only.}
 \label{tab:lean}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
 Lean 4.36.0 Theorem & Module & Statement Certified \\
 \midrule
-\path{star_from_copy_lemma} & \code{CopyLemmaCerts} & 9-var \code{S9A} copy axioms $\implies (\star) \ge 0$ \\
-\path{c163_from_copy_lemma} & \code{CopyLemmaCerts} & 8-var \code{C163} copy axioms $\implies \text{\code{C163}} \ge 0$ \\
-\path{vamos_ray_star_bound} & \code{Converses} & $(\star)$ on $v_{p/q} \implies 53p \ge 29q$ \\
-\path{sj6_gc_nonshannon_converse} & \code{Converses} & \code{SJ6-GC} $\implies 53\,H(X) \ge 135\,u$ \\
-\path{sj6_gc_linear_converse} & \code{Converses} & \code{SJ6-GC} $+$ Ingleton $\implies 5\,H(X) \ge 13\,u$ \\
-\path{sj11_nonshannon_converse} & \code{Converses} & \code{SJ11} $+ (\star) + \text{\code{C163}} \implies 298\,H(X) \ge 759\,u$ \\
-\path{sj11_linear_converse} & \code{Converses} & \code{SJ11} $+$ Ingleton $\implies 5\,H(X) \ge 13\,u$ \\
-\path{fig8_nonshannon_converse} & \code{Converses} & \code{SJ-Fig8} $\implies 63\,H(X) \ge 160\,u$ \\
-\path{fig8_linear_converse} & \code{Converses} & \code{SJ-Fig8} $+$ Ingleton $\implies 7\,H(X) \ge 18\,u$ \\
-\path{sj6_gc_f2_achievability} & \code{BinaryLinearCodes} & Explicit $13\times 5$ $\F_2$ code (10 rx, zero error) \\
-\path{sj11_f2_achievability} & \code{BinaryLinearCodes} & Explicit $13\times 5$ $\F_2$ code (11 rx, zero error) \\
-\path{fig8_f2_achievability} & \code{BinaryLinearCodes} & Explicit $18\times 7$ $\F_2$ code (12 rx, zero error) \\
-\path{matus_infinite_family_barrier} & \code{BarriersAndPrimals} & $\forall s \ge 1$, $s^2+s+1 \ge 3s$ and holds on $v_{6/11}$ \\
-\path{vamos_47_86_separates_all_435_csirmaz} & \code{BarriersAndPrimals} & All 435 Csirmaz '13 $\ge 0$ on $v_{47/86}$, $(\star)=-3$ \\
-\path{s8_min_catalytic_collapse} & \code{BarriersAndPrimals} & 255-int \code{S8\_min} primal at $\alpha = 6/11$ \\
-\path{sj11_star_alone_barrier} & \code{BarriersAndPrimals} & 65-int \code{SJ11} primal ($360$ checks) at $11/28$ \\
+\path{star_from_copy_lemma} & \texttt{CopyLemmaCerts} & 9-var \texttt{S9A} copy axioms $\implies (\star) \ge 0$ \\
+\path{c163_from_copy_lemma} & \texttt{CopyLemmaCerts} & 8-var \texttt{C163} copy axioms $\implies \text{\texttt{C163}} \ge 0$ \\
+\path{vamos_ray_star_bound} & \texttt{Converses} & $(\star)$ on $v_{p/q} \implies 53p \ge 29q$ \\
+\path{sj6_gc_nonshannon_converse} & \texttt{Converses} & \texttt{SJ6-GC} $\implies 53\,H(X) \ge 135\,u$ \\
+\path{sj6_gc_linear_converse} & \texttt{Converses} & \texttt{SJ6-GC} $+$ Ingleton $\implies 5\,H(X) \ge 13\,u$ \\
+\path{sj11_nonshannon_converse} & \texttt{Converses} & \texttt{SJ11} $+ (\star) + \text{\texttt{C163}} \implies 298\,H(X) \ge 759\,u$ \\
+\path{sj11_linear_converse} & \texttt{Converses} & \texttt{SJ11} $+$ Ingleton $\implies 5\,H(X) \ge 13\,u$ \\
+\path{fig8_nonshannon_converse} & \texttt{Converses} & \texttt{SJ-Fig8} $\implies 63\,H(X) \ge 160\,u$ \\
+\path{fig8_linear_converse} & \texttt{Converses} & \texttt{SJ-Fig8} $+$ Ingleton $\implies 7\,H(X) \ge 18\,u$ \\
+\path{sj6_gc_f2_achievability} & \texttt{BinaryLinearCodes} & Explicit $13\times 5$ $\F_2$ code (10 rx, zero error) \\
+\path{sj11_f2_achievability} & \texttt{BinaryLinearCodes} & Explicit $13\times 5$ $\F_2$ code (11 rx, zero error) \\
+\path{fig8_f2_achievability} & \texttt{BinaryLinearCodes} & Explicit $18\times 7$ $\F_2$ code (12 rx, zero error) \\
+\path{matus_infinite_family_barrier} & \texttt{BarriersAndPrimals} & $\forall s \ge 1$, $s^2+s+1 \ge 3s$ and holds on $v_{6/11}$ \\
+\path{vamos_47_86_separates_all_three_catalogues} & \texttt{BarriersAndPrimals} & All $913$ catalogue entries $\ge 0$ on $v_{47/86}$, $(\star)=-3$ \\
+\path{s8_min_catalytic_collapse} & \texttt{BarriersAndPrimals} & 255-int \texttt{S8\_min} primal (8 mono + 1,792 submod) \\
+\path{sj11_star_alone_barrier} & \texttt{BarriersAndPrimals} & 65-int \texttt{SJ11} primal ($360$ checks) at $11/28$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -519,7 +531,7 @@ Our results narrow the nonlinear capacity intervals of all three Sun--Jafar~(201
 \frac{5}{13} \le \Csym(\text{\code{SJ11}}) \le \frac{298}{759},\qquad
 \frac{7}{18} \le \Csym(\text{\code{SJ-Fig8}}) \le \frac{63}{160},
 \]
-and reveal two general structural principles for copy-lemma non-Shannon inference: (i)~unconditioned auxiliary variables can act as essential catalysts whose deletion causes discontinuous cone collapse (Theorem~\ref{thm:catalytic}), and (ii)~coupling distinct non-Shannon copy cones can produce strict multi-block synergy that surpasses both cones individually (Theorem~\ref{thm:sj11}).
+and highlight two concrete structural phenomena in copy-lemma non-Shannon inference: (i)~unconditioned auxiliary variables can act as essential catalysts whose deletion collapses the resulting copy cone back to Zhang--Yeung (Theorem~\ref{thm:catalytic}), and (ii)~coupling distinct non-Shannon copy cones can produce strict multi-block synergy that surpasses both cones individually on the same instance (Theorem~\ref{thm:sj11}).
 
 Two crisp open problems remain. First, does there exist any $4$-variable non-Shannon information inequality (via copy extensions beyond $12$ variables or non-copy-lemma techniques such as Ahlswede--K\"orner / Makarychev--Makarychev--Romashchenko--Vereshchagin) with balanced ratio $\rho < 14/5$? Second, can nonlinear index codes ever exceed the binary linear capacities $5/13$ (\code{SJ6-GC}, \code{SJ11}) or $7/18$ (\code{SJ-Fig8}), or is $\Csym = \Clin$ for all three instances?
 
@@ -529,19 +541,22 @@ Two crisp open problems remain. First, does there exist any $4$-variable non-Sha
 T.~Ortega and The Capacity Atlas Authors, \emph{The Capacity Atlas: Open and Solved Information-Theoretic Capacity Problems}, \url{https://capacityatlas.org/}, updated August 2026.
 
 \bibitem{Csirmaz2013}
-L.~Csirmaz, \emph{Book of inequalities}, arXiv:1310.4638, October 2013 (Appendix~B: 435 four-variable non-Shannon inequalities).
+L.~Csirmaz, \emph{Using multiobjective optimization to map the entropy region of four random variables}, arXiv:1310.4638v2 [cs.IT], October 2013 (Appendix~B: 435 four-variable non-Shannon inequalities).
 
 \bibitem{Csirmaz2016}
-L.~Csirmaz, \emph{Using multiobjective optimization to map the entropy region of four random variables}, IEEE Trans.\ Inf.\ Theory \textbf{62}(10), 5327--5335, 2016.
+L.~Csirmaz, \emph{Using multiobjective optimization to map the entropy region}, Computational Optimization and Applications \textbf{63}(1), 45--67, January 2016 (doi:10.1007/s10589-015-9760-6; Appendix~B: 264 four-variable non-Shannon inequalities).
 
 \bibitem{DFZ2007}
 R.~Dougherty, C.~Freiling, and K.~Zeger, \emph{Networks, matroids, and non-Shannon information inequalities}, IEEE Trans.\ Inf.\ Theory \textbf{53}(6), 1949--1969, 2007.
 
 \bibitem{DFZ2011}
-R.~Dougherty, C.~Freiling, and K.~Zeger, \emph{Non-Shannon information inequalities in four random variables}, arXiv:1104.3602, April 2011.
+R.~Dougherty, C.~Freiling, and K.~Zeger, \emph{Non-Shannon information inequalities in four random variables}, arXiv:1104.3602v1, April 2011 (214 four-variable non-Shannon inequalities).
 
 \bibitem{Jiang2026}
 C.~Jiang, \emph{An improved upper bound on the Ingleton score}, arXiv:2610.05168, October 2026.
+
+\bibitem{LangbergEffros2011}
+M.~Langberg and M.~Effros, \emph{Network coding: Is zero error always possible?}, Proc.\ 49th Annual Allerton Conference on Communication, Control, and Computing, pp.~1478--1485, September 2011.
 
 \bibitem{Matus2007}
 F.~Mat\'u\v{s}, \emph{Infinitely many information inequalities}, Proc.\ IEEE Int.\ Symp.\ Inf.\ Theory (ISIT), Nice, France, pp.~41--44, June 2007.
@@ -556,5 +571,219 @@ R.~W.~Yeung, \emph{Information Theory and Network Coding}, Springer, 2008.
 Z.~Zhang and R.~W.~Yeung, \emph{On characterization of entropy function via information inequalities}, IEEE Trans.\ Inf.\ Theory \textbf{44}(4), 1440--1452, July 1998.
 
 \end{thebibliography}
+
+\clearpage
+\appendix
+
+\section{Explicit Binary (\texorpdfstring{$\F_2$}{F2}) Outer Precoding Matrices and \texorpdfstring{$V_6^{\mathrm{GC}}$}{V6\_GC}}\label{app:f2}
+
+To make Theorem~\ref{thm:binary} completely self-contained and verifiable without external downloads, we reproduce verbatim the exact binary precoding matrix $V_6^{\mathrm{GC}} \in \F_2^{13\times 5}$ for \code{SJ6-GC} and all outer complement matrices for \code{SJ11} ($V_7,\dots,V_{11} \in \F_2^{13\times 5}$) and \code{SJ-Fig8} ($V_8,\dots,V_{12} \in \F_2^{18\times 7}$), matching \path{certs/linear_codes_f2.json} bit-for-bit.
+
+For \code{SJ6-GC}, the five column vectors of $V_6^{\mathrm{GC}} \in \F_2^{13\times 5}$ are:
+\begin{align*}
+  v_{1} &= e_{2} + e_{3} + e_{6} + e_{7} + e_{9} + e_{10} + e_{12}, \quad \text{bitstring } \code{0011001101101}\\
+  v_{2} &= e_{0} + e_{2} + e_{3} + e_{6} + e_{11}, \quad \text{bitstring } \code{1011001000010}\\
+  v_{3} &= e_{4} + e_{5} + e_{7} + e_{8} + e_{9} + e_{10} + e_{11}, \quad \text{bitstring } \code{0000110111110}\\
+  v_{4} &= e_{1} + e_{3} + e_{7} + e_{9}, \quad \text{bitstring } \code{0101000101000}\\
+  v_{5} &= e_{1} + e_{3} + e_{7} + e_{8} + e_{10} + e_{11}, \quad \text{bitstring } \code{0101000110110}.
+\end{align*}
+Direct $\F_2$ rank checks verify $\mathrm{rank}([V_6^{\mathrm{GC}} \mid V_a \mid V_3]) = 13$ for each $a \in \{1,2,4,5\}$, so $V_6^{\mathrm{GC}}$ has trivial intersection with all four $8$-dimensional interference subspaces $V_1+V_3$, $V_2+V_3$, $V_3+V_4$, and $V_3+V_5$ simultaneously.
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit binary column bitstrings ($e_0\cdots e_{12}$) of the outer precoding matrices $V_7,\dots,V_{11} \in \F_2^{13\times 5}$ for \code{SJ11} (exact match to \code{certs/linear\_codes\_f2.json}).}
+\label{tab:f2-outer-sj11}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Matrix & Col 1 & Col 2 & Col 3 & Col 4 & Col 5 \\
+\midrule
+$V_{7}$ & \code{0011101111111} & \code{0101000101100} & \code{1001011011111} & \code{1101001000110} & \code{0110000010010} \\
+$V_{8}$ & \code{1011000101101} & \code{1110100001100} & \code{0001111100001} & \code{0111110001011} & \code{0111110010001} \\
+$V_{9}$ & \code{1100001110111} & \code{0101011100100} & \code{0111111100000} & \code{0000100110000} & \code{0000010011011} \\
+$V_{10}$ & \code{1100001101010} & \code{1101100110011} & \code{1011011000101} & \code{1010011011101} & \code{1111111100001} \\
+$V_{11}$ & \code{1100001011011} & \code{1100101110111} & \code{0010110110011} & \code{1100000100000} & \code{0001011001100} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit binary column bitstrings ($e_0\cdots e_{17}$) of the outer precoding matrices $V_8,\dots,V_{12} \in \F_2^{18\times 7}$ for \code{SJ-Fig8} (exact match to \code{certs/linear\_codes\_f2.json}).}
+\label{tab:f2-outer-fig8}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Matrix & Col 1 / 5 & Col 2 / 6 & Col 3 / 7 & Col 4 \\
+\midrule
+$V_{8}$ (cols 1--4) & \texttt{101101001011111100} & \texttt{000111101011111001} & \texttt{000100101001011110} & \texttt{000111111001100111} \\
+$V_{8}$ (cols 5--7) & \texttt{011000011101010000} & \texttt{111111101100011001} & \texttt{110001001000001111} & \\
+$V_{9}$ (cols 1--4) & \texttt{100111011110101111} & \texttt{110110010001110001} & \texttt{000100100010010110} & \texttt{110001000011011110} \\
+$V_{9}$ (cols 5--7) & \texttt{101100101101110110} & \texttt{110000001010110111} & \texttt{001010111010011010} & \\
+$V_{10}$ (cols 1--4) & \texttt{011011011101111011} & \texttt{010111101010001011} & \texttt{100010000000010010} & \texttt{101110110101101101} \\
+$V_{10}$ (cols 5--7) & \texttt{010010010100101011} & \texttt{100000111101101100} & \texttt{001011110001111010} & \\
+$V_{11}$ (cols 1--4) & \texttt{110111100011110110} & \texttt{001011111111011011} & \texttt{000000110100010110} & \texttt{000101111111010001} \\
+$V_{11}$ (cols 5--7) & \texttt{000100101111000100} & \texttt{011010110101110110} & \texttt{001111000000110000} & \\
+$V_{12}$ (cols 1--4) & \texttt{100110010110100101} & \texttt{100000110101111111} & \texttt{111111010000001011} & \texttt{110011011000011010} \\
+$V_{12}$ (cols 5--7) & \texttt{000101100000110111} & \texttt{011101110100111001} & \texttt{010100010010101000} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Complete Explicit Dual Converse Certificates for \code{SJ6-GC} and \code{SJ11}}\label{app:converse-certs}
+
+Tables~\ref{tab:cert-sj6} and~\ref{tab:cert-sj11} reproduce verbatim every constraint and integer weight of the dual converse proofs of Theorems~\ref{thm:sj6} and~\ref{thm:sj11}. Here $\mathrm{nonneg}(\emptyset)$ denotes $g(\emptyset)\ge 0$, $\mathrm{mono}(i)$ denotes $g(M_{\mathrm{core}}) - g(M_{\mathrm{core}}\setminus\{i\}) \ge 0$, $\mathrm{sub}(i,j\mid S)$ denotes $g(S\cup\{i\})+g(S\cup\{j\})-g(S)-g(S\cup\{i,j\}) \ge 0$, $\mathrm{outer}(\mathcal{I})$ denotes $H(X) - g(\mathcal{I}) \ge u$, and $\mathrm{rx}(d;\,\mathcal{I})$ denotes $g(\mathcal{I}\cup\{d\})-g(\mathcal{I}) = u$ (with $0$-based message indices). Summing the weighted rows cancels every $g(S)$ identically and leaves $53\,H(X) \ge 135\,u$ for \code{SJ6-GC} and $4172\,H(X) \ge 10626\,u$ ($298\,H(X) \ge 759\,u$) for \code{SJ11}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete explicit dual certificate for \code{SJ6-GC} ($53\,H(X) \ge 135\,u$, 34 inequalities and 10 receiver equalities; exact match to \code{certs/cert\_sj6\_converse.json}). Notice the positive weight $53$ on $\mathrm{nonneg}(\emptyset)$ ($g(\emptyset) \ge 0$), confirming validity for arbitrary randomized encoders.}
+\label{tab:cert-sj6}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcrr@{\hspace{1.2em}}lcrr@{}}
+\toprule
+Constraint ($0$-based masks) & Rel & RHS & Wt & Constraint ($0$-based masks) & Rel & RHS & Wt \\
+\midrule
+$\mathrm{nonneg}(\emptyset)$ & $\ge$ & 0 & 53 & $\mathrm{sub}(2,3\mid \{0,1,4\})$ & $\ge$ & 0 & 1 \\
+$\mathrm{mono}(0)$ & $\ge$ & 0 & 31 & $\mathrm{sub}(2,3\mid \{0,1,4,5\})$ & $\ge$ & 0 & 3 \\
+$\mathrm{mono}(1)$ & $\ge$ & 0 & 44 & $\mathrm{sub}(2,4\mid \{0,1,3,5\})$ & $\ge$ & 0 & 11 \\
+$\mathrm{mono}(2)$ & $\ge$ & 0 & 23 & $\mathrm{sub}(2,5\mid \{0,1,3\})$ & $\ge$ & 0 & 10 \\
+$\mathrm{mono}(3)$ & $\ge$ & 0 & 39 & $\mathrm{sub}(2,5\mid \{0,1,4\})$ & $\ge$ & 0 & 3 \\
+$\mathrm{mono}(4)$ & $\ge$ & 0 & 44 & $\mathrm{sub}(2,5\mid \{0,3,4\})$ & $\ge$ & 0 & 10 \\
+$\mathrm{mono}(5)$ & $\ge$ & 0 & 2 & $\mathrm{sub}(3,4\mid \{0,2,5\})$ & $\ge$ & 0 & 20 \\
+$\mathrm{sub}(0,1\mid \{2,3\})$ & $\ge$ & 0 & 10 & $\mathrm{sub}(3,4\mid \{1,2,5\})$ & $\ge$ & 0 & 8 \\
+$\mathrm{sub}(0,1\mid \{2,4,5\})$ & $\ge$ & 0 & 8 & $\mathrm{sub}(3,5\mid \{0,1,2,4\})$ & $\ge$ & 0 & 3 \\
+$\mathrm{sub}(0,1\mid \{2,3,4,5\})$ & $\ge$ & 0 & 15 & $\mathrm{sub}(4,5\mid \{0,1,3\})$ & $\ge$ & 0 & 1 \\
+$\mathrm{sub}(0,2\mid \{1,4\})$ & $\ge$ & 0 & 1 & $H(X) \ge g(M_{\mathrm{core}})$ & $\ge$ & 0 & 53 \\
+$\mathrm{sub}(0,3\mid \{2\})$ & $\ge$ & 0 & 20 & $(\star)_{(0,3,2,1)}$ & $\ge$ & 0 & 1 \\
+$\mathrm{sub}(0,3\mid \{1,4\})$ & $\ge$ & 0 & 3 & $\mathrm{rx}(0;\,\{1,3\})$ & $=$ & 1 & 11 \\
+$\mathrm{sub}(0,3\mid \{1,2,4,5\})$ & $\ge$ & 0 & 16 & $\mathrm{rx}(0;\,\{3,4\})$ & $=$ & 1 & 11 \\
+$\mathrm{sub}(0,4\mid \{2,3\})$ & $\ge$ & 0 & 10 & $\mathrm{rx}(1;\,\{4\})$ & $=$ & 1 & 9 \\
+$\mathrm{sub}(0,4\mid \{2,3,5\})$ & $\ge$ & 0 & 15 & $\mathrm{rx}(2;\,\emptyset)$ & $=$ & 1 & 30 \\
+$\mathrm{sub}(0,4\mid \{1,2,3,5\})$ & $\ge$ & 0 & 8 & $\mathrm{rx}(3;\,\emptyset)$ & $=$ & 1 & 14 \\
+$\mathrm{sub}(1,2\mid \{0,3,4,5\})$ & $\ge$ & 0 & 11 & $\mathrm{rx}(4;\,\{1\})$ & $=$ & 1 & 9 \\
+$\mathrm{sub}(1,3\mid \{0,2,4,5\})$ & $\ge$ & 0 & 28 & $\mathrm{rx}(5;\,\{0,2\})$ & $=$ & 1 & 20 \\
+$\mathrm{sub}(1,4\mid \emptyset)$ & $\ge$ & 0 & 9 & $\mathrm{rx}(5;\,\{1,2\})$ & $=$ & 1 & 8 \\
+$\mathrm{sub}(1,4\mid \{0,2,3,5\})$ & $\ge$ & 0 & 35 & $\mathrm{rx}(5;\,\{2,3\})$ & $=$ & 1 & 15 \\
+$\mathrm{sub}(1,5\mid \{0,3,4\})$ & $\ge$ & 0 & 1 & $\mathrm{rx}(5;\,\{2,4\})$ & $=$ & 1 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete explicit dual certificate for \code{SJ11} ($4172\,H(X) \ge 10626\,u$, dividing by $\gcd=14$ gives $298\,H(X) \ge 759\,u$; 24 inequalities and 6 receiver equalities; exact match to \code{certs/cert\_sj11\_converse.json}). Notice the positive weight $4172$ on $\mathrm{nonneg}(\emptyset)$ and the simultaneous positive weights $56$ on $(\star)_{(0,3,1,2)}$, $13$ on $\mathrm{C163}_{(3,0,1,2)}$, and $1$ on $\mathrm{C163}_{(0,3,2,1)}$.}
+\label{tab:cert-sj11}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcrr@{\hspace{1.2em}}lcrr@{}}
+\toprule
+Constraint ($0$-based masks) & Rel & RHS & Wt & Constraint ($0$-based masks) & Rel & RHS & Wt \\
+\midrule
+$\mathrm{nonneg}(\emptyset)$ & $\ge$ & 0 & 4172 & $\mathrm{sub}(3,5\mid \{1,2,4\})$ & $\ge$ & 0 & 173 \\
+$\mathrm{mono}(2)$ & $\ge$ & 0 & 971 & $\mathrm{outer}(\{0,2\})$ & $\ge$ & 1 & 794 \\
+$\mathrm{mono}(3)$ & $\ge$ & 0 & 919 & $\mathrm{outer}(\{1,3\})$ & $\ge$ & 1 & 742 \\
+$\mathrm{sub}(0,2\mid \{1,3,4,5\})$ & $\ge$ & 0 & 177 & $\mathrm{outer}(\{2,3\})$ & $\ge$ & 1 & 1148 \\
+$\mathrm{sub}(0,3\mid \{2,4\})$ & $\ge$ & 0 & 794 & $\mathrm{outer}(\{2,4\})$ & $\ge$ & 1 & 742 \\
+$\mathrm{sub}(0,3\mid \{1,2,4,5\})$ & $\ge$ & 0 & 919 & $\mathrm{outer}(\{3,5\})$ & $\ge$ & 1 & 746 \\
+$\mathrm{sub}(0,4\mid \{2\})$ & $\ge$ & 0 & 794 & $(\star)_{(0,3,1,2)}$ & $\ge$ & 0 & 56 \\
+$\mathrm{sub}(1,2\mid \{0,3,4\})$ & $\ge$ & 0 & 794 & $\mathrm{C163}_{(0,3,2,1)}$ & $\ge$ & 0 & 1 \\
+$\mathrm{sub}(1,4\mid \emptyset)$ & $\ge$ & 0 & 742 & $\mathrm{C163}_{(3,0,1,2)}$ & $\ge$ & 0 & 13 \\
+$\mathrm{sub}(1,5\mid \{3\})$ & $\ge$ & 0 & 746 & $\mathrm{rx}(0;\,\{3,4\})$ & $=$ & 1 & 794 \\
+$\mathrm{sub}(2,3\mid \{1,4\})$ & $\ge$ & 0 & 350 & $\mathrm{rx}(1;\,\{4\})$ & $=$ & 1 & 742 \\
+$\mathrm{sub}(2,5\mid \{1,3\})$ & $\ge$ & 0 & 746 & $\mathrm{rx}(2;\,\emptyset)$ & $=$ & 1 & 1713 \\
+$\mathrm{sub}(2,5\mid \{1,3,4\})$ & $\ge$ & 0 & 177 & $\mathrm{rx}(3;\,\emptyset)$ & $=$ & 1 & 1717 \\
+$\mathrm{sub}(2,5\mid \{0,1,3,4\})$ & $\ge$ & 0 & 794 & $\mathrm{rx}(4;\,\{1\})$ & $=$ & 1 & 742 \\
+$\mathrm{sub}(3,4\mid \{1,2,5\})$ & $\ge$ & 0 & 746 & $\mathrm{rx}(5;\,\{1,2\})$ & $=$ & 1 & 746 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Complete Explicit 9-Variable Copy-Lemma Certificate for \texorpdfstring{$(\star)$}{(*)}}\label{app:star-cert}
+
+Tables~\ref{tab:cert-star-ci}, \ref{tab:cert-star-marg}, and~\ref{tab:cert-star-submod} reproduce verbatim all $3$ conditional independence weights, all $32$ copy-marginal equality weights, and all $107$ positive elemental submodularity weights of \path{certs/cert_star_9v.json}, certifying $2 \cdot \mathrm{LHS}\eqref{eq:star} \ge 0$ identically across all $511$ nonempty bitmasks $m \in \{1,\dots,511\}$ of the $9$ variables $(0,\dots,8) = (A,B,C,D,D',C',A',C'',D'')$.
+
+\begin{table}[htbp]
+\centering
+\caption{The $3$ conditional-independence terms $w\cdot(h(m_{TC})+h(m_O)-h(m_{TO})-h(m_C)) = 0$ in \code{cert\_star\_9v.json}.}
+\label{tab:cert-star-ci}
+\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Copy Step & $m_{TC}$ & $m_O$ & $m_{TO}$ & $m_C$ & Weight $w$ \\
+\midrule
+Step 1 & $51$ & $15$ & $63$ & $3$ & $-28$ \\
+Step 2 & $234$ & $63$ & $255$ & $42$ & $-10$ \\
+Step 3 & $355$ & $255$ & $511$ & $99$ & $-6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{All $32$ copy-marginal equality terms $w\cdot(h(m_{\mathrm{orig}}) - h(m_{\mathrm{copy}})) = 0$ in \code{cert\_star\_9v.json} (grouped in four columns of $(\text{step}, m_o, m_c, w)$).}
+\label{tab:cert-star-marg}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}rrrr@{\hspace{1em}}rrrr@{\hspace{1em}}rrrr@{\hspace{1em}}rrrr@{}}
+\toprule
+St & $m_o$ & $m_c$ & $w$ & St & $m_o$ & $m_c$ & $w$ & St & $m_o$ & $m_c$ & $w$ & St & $m_o$ & $m_c$ & $w$ \\
+\midrule
+2 & 1 & 64 & -4 & 1 & 7 & 35 & -16 & 3 & 10 & 258 & 2 & 2 & 41 & 104 & 3 \\
+2 & 3 & 66 & 2 & 2 & 7 & 194 & -1 & 1 & 11 & 19 & -6 & 3 & 41 & 289 & -1 \\
+1 & 4 & 32 & -2 & 3 & 8 & 256 & -2 & 2 & 11 & 74 & -2 & 2 & 43 & 106 & -5 \\
+2 & 33 & 96 & 3 & 1 & 9 & 17 & 6 & 1 & 12 & 48 & -6 & 2 & 47 & 234 & -4 \\
+1 & 5 & 33 & 12 & 3 & 72 & 320 & 2 & 2 & 12 & 136 & -2 & 3 & 73 & 321 & -1 \\
+2 & 5 & 192 & 1 & 2 & 9 & 72 & 3 & 2 & 15 & 202 & 4 & 3 & 75 & 323 & 1 \\
+1 & 6 & 34 & 12 & 3 & 9 & 257 & 2 & 2 & 36 & 160 & 1 & 3 & 105 & 353 & 3 \\
+2 & 6 & 130 & 1 & 1 & 10 & 18 & 6 & 3 & 104 & 352 & -1 & 3 & 107 & 355 & -5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{All $107$ positive elemental submodularity terms $w\cdot(h(S\cup\{i\})+h(S\cup\{j\})-h(S)-h(S\cup\{i,j\})) \ge 0$ in \code{cert\_star\_9v.json} (grouped in four columns of $((i,j), S, w)$ with $S$ as a decimal bitmask in $\{0,\dots,511\}$).}
+\label{tab:cert-star-submod}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}crr@{\hspace{1em}}crr@{\hspace{1em}}crr@{\hspace{1em}}crr@{}}
+\toprule
+$(i,j)$ & $S$ & $w$ & $(i,j)$ & $S$ & $w$ & $(i,j)$ & $S$ & $w$ & $(i,j)$ & $S$ & $w$ \\
+\midrule
+(0,1) & 24 & 4 & (1,6) & 268 & 1 & (2,8) & 169 & 1 & (4,6) & 142 & 1 \\
+(0,1) & 36 & 2 & (1,6) & 384 & 1 & (2,8) & 203 & 1 & (4,6) & 291 & 1 \\
+(0,1) & 80 & 2 & (1,8) & 173 & 1 & (3,4) & 1 & 4 & (4,6) & 295 & 1 \\
+(0,1) & 200 & 2 & (1,8) & 253 & 1 & (3,4) & 2 & 4 & (4,6) & 301 & 1 \\
+(0,1) & 260 & 1 & (2,3) & 64 & 1 & (3,4) & 35 & 13 & (4,7) & 99 & 4 \\
+(0,1) & 360 & 1 & (2,3) & 352 & 1 & (3,4) & 103 & 1 & (4,7) & 107 & 3 \\
+(0,3) & 48 & 4 & (2,4) & 11 & 19 & (3,4) & 227 & 4 & (4,7) & 303 & 1 \\
+(0,5) & 332 & 1 & (2,4) & 235 & 7 & (3,4) & 295 & 1 & (4,7) & 335 & 1 \\
+(0,6) & 40 & 4 & (2,4) & 291 & 2 & (3,4) & 355 & 1 & (4,7) & 366 & 1 \\
+(0,6) & 48 & 2 & (2,5) & 1 & 2 & (3,5) & 1 & 6 & (4,8) & 12 & 1 \\
+(0,6) & 136 & 2 & (2,5) & 2 & 2 & (3,5) & 2 & 10 & (4,8) & 35 & 3 \\
+(0,6) & 190 & 1 & (2,5) & 27 & 19 & (3,5) & 7 & 2 & (4,8) & 239 & 2 \\
+(0,6) & 270 & 1 & (2,5) & 139 & 1 & (3,5) & 19 & 4 & (5,6) & 19 & 2 \\
+(0,7) & 14 & 1 & (2,5) & 321 & 1 & (3,5) & 65 & 1 & (5,6) & 158 & 1 \\
+(0,7) & 32 & 1 & (2,6) & 11 & 1 & (3,5) & 453 & 1 & (5,7) & 325 & 1 \\
+(0,7) & 78 & 1 & (2,6) & 32 & 1 & (3,7) & 1 & 1 & (5,7) & 333 & 1 \\
+(0,7) & 110 & 5 & (2,6) & 43 & 6 & (3,7) & 289 & 1 & (5,7) & 351 & 1 \\
+(0,7) & 256 & 1 & (2,6) & 256 & 1 & (3,8) & 7 & 1 & (5,8) & 29 & 1 \\
+(0,7) & 382 & 1 & (2,6) & 297 & 1 & (3,8) & 67 & 1 & (5,8) & 68 & 1 \\
+(0,8) & 28 & 1 & (2,7) & 74 & 2 & (3,8) & 97 & 2 & (5,8) & 129 & 1 \\
+(1,3) & 49 & 4 & (2,7) & 106 & 5 & (3,8) & 119 & 1 & (5,8) & 202 & 1 \\
+(1,5) & 65 & 1 & (2,7) & 331 & 2 & (3,8) & 194 & 1 & (6,8) & 191 & 1 \\
+(1,5) & 137 & 1 & (2,7) & 362 & 1 & (4,5) & 8 & 4 & (7,8) & 2 & 1 \\
+(1,5) & 461 & 2 & (2,8) & 1 & 1 & (4,5) & 64 & 2 & (7,8) & 64 & 1 \\
+(1,6) & 12 & 1 & (2,8) & 2 & 1 & (4,6) & 1 & 2 & (7,8) & 75 & 3 \\
+(1,6) & 49 & 2 & (2,8) & 99 & 1 & (4,6) & 2 & 2 & (7,8) & 125 & 1 \\
+(1,6) & 61 & 1 & (2,8) & 123 & 1 & (4,6) & 43 & 2 &  & &  \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}

@@ -13,6 +13,6 @@ import NonShannonIndexCoding
 #print axioms NonShannonIndexCoding.sj11_f2_achievability
 #print axioms NonShannonIndexCoding.fig8_f2_achievability
 #print axioms NonShannonIndexCoding.matus_infinite_family_barrier
-#print axioms NonShannonIndexCoding.vamos_47_86_separates_all_435_csirmaz
+#print axioms NonShannonIndexCoding.vamos_47_86_separates_all_three_catalogues
 #print axioms NonShannonIndexCoding.s8_min_catalytic_collapse
 #print axioms NonShannonIndexCoding.sj11_star_alone_barrier

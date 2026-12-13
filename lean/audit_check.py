@@ -21,7 +21,7 @@ EXPECTED_THEOREMS = [
     "NonShannonIndexCoding.sj11_f2_achievability",
     "NonShannonIndexCoding.fig8_f2_achievability",
     "NonShannonIndexCoding.matus_infinite_family_barrier",
-    "NonShannonIndexCoding.vamos_47_86_separates_all_435_csirmaz",
+    "NonShannonIndexCoding.vamos_47_86_separates_all_three_catalogues",
     "NonShannonIndexCoding.s8_min_catalytic_collapse",
     "NonShannonIndexCoding.sj11_star_alone_barrier",
 ]

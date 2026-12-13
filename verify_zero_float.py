@@ -88,6 +88,32 @@ def cs9_to_h15(coeffs: list[int]) -> list[int]:
     return [sum(coeffs[k] * CS_BASIS[k][m] for k in range(9)) for m in range(15)]
 
 
+
+DFZ_TERMS: list[list[int]] = [
+    cmi4(1, 2, 4),
+    cmi4(1, 4, 2),
+    cmi4(2, 4, 1),
+    cmi4(1, 2, 8),
+    cmi4(1, 8, 2),
+    cmi4(2, 8, 1),
+    cmi4(4, 8, 0),
+    cmi4(4, 8, 1),
+]
+I_AB_15: list[int] = cmi4(1, 2, 0)
+
+
+def dfz9_to_h15(vals: list[int]) -> list[int]:
+    if len(vals) != 9:
+        raise ValueError("Expected 9 DFZ coefficients")
+    a = vals[0]
+    out = [-a * I_AB_15[m] for m in range(15)]
+    for k in range(8):
+        ck = vals[k + 1]
+        for m in range(15):
+            out[m] += ck * DFZ_TERMS[k][m]
+    return out
+
+
 def perm_h15(v15: list[int], p: tuple[int, int, int, int]) -> list[int]:
     out = [0] * 15
     for m in range(1, 16):
@@ -697,12 +723,18 @@ def main() -> int:
     cert_fig8 = json.loads(certs_dir.joinpath("cert_fig8_converse.json").read_text(encoding="utf-8"))
     primals = json.loads(certs_dir.joinpath("primals_exact.json").read_text(encoding="utf-8"))
     codes = json.loads(certs_dir.joinpath("linear_codes_f2.json").read_text(encoding="utf-8"))
-    cs_raw = json.loads(certs_dir.joinpath("csirmaz_2013_435.json").read_text(encoding="utf-8"))
-    if len(cs_raw) != 435:
-        raise ValueError(f"Expected 435 Csirmaz 2013 entries, got {len(cs_raw)}")
-    cs_24 = all_24_perms([cs9_to_h15(e["coeffs"]) for e in cs_raw])
-    if len(cs_24) != 10188:
-        raise ValueError(f"Expected 10188 unique permuted Csirmaz 2013 inequalities, got {len(cs_24)}")
+    dfz_raw = json.loads(certs_dir.joinpath("dfz_2011_214.json").read_text(encoding="utf-8"))
+    cs13_raw = json.loads(certs_dir.joinpath("csirmaz_2013_435.json").read_text(encoding="utf-8"))
+    cs16_raw = json.loads(certs_dir.joinpath("csirmaz_2016_264.json").read_text(encoding="utf-8"))
+    if len(dfz_raw) != 214 or len(cs13_raw) != 435 or len(cs16_raw) != 264:
+        raise ValueError("Catalogue entry count mismatch")
+    cs_24 = all_24_perms(
+        [dfz9_to_h15(e["dfz9"]) for e in dfz_raw]
+        + [cs9_to_h15(e["coeffs"]) for e in cs13_raw]
+        + [cs9_to_h15(e["coeffs"]) for e in cs16_raw]
+    )
+    if len(cs_24) != 11052:
+        raise ValueError(f"Expected 11052 unique permuted inequalities across DFZ'11+Csirmaz'13+Csirmaz'16, got {len(cs_24)}")
 
     # Check 1 & 2: Raw Copy-Lemma Dual Certificates
     verify_copy_lemma_cert(cert_star, 9, S9A_STEPS, STAR_H15)
@@ -737,7 +769,7 @@ def main() -> int:
     star_24 = all_24_perms([STAR_H15])
     verify_ic_primal(primals["primal_sj11_star_alone"], 6, SJ11_CORE, SJ11_OUTER, all_15_tups, star_24, Fraction(28, 11))
     verify_ic_primal(primals["primal_fig8_csirmaz"], 7, FIG8_CORE, FIG8_OUTER, [FIG8_TUP], cs_24, Fraction(259, 102))
-    print("[PASS] All 6 exact integer primal separation witnesses verified (incl. all 10,188 Csirmaz 2013 inequalities & S8_min 255-mask collapse)")
+    print("[PASS] All 6 exact integer primal separation witnesses verified (incl. all 11,052 permuted inequalities of DFZ 2011 + Csirmaz 2013 + Csirmaz 2016 & S8_min 255-mask collapse)")
 
     # Check 6: Explicit Binary (F_2) Vector-Linear Codes
     verify_binary_linear_code(codes["SJ6-GC"], 13, 5, 6, SJ6_RX)
