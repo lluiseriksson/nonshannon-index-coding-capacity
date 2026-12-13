@@ -129,3 +129,32 @@ def test_cross_consistency_certs_lean_and_paper():
     audit_src = (LEAN / "AuditAxioms.lean").read_text(encoding="utf-8")
     assert audit_src.count("#print axioms") == 16
     assert "vamos_47_86_separates_all_three_catalogues" in audit_src
+
+
+def test_ratio_domination_all_core_quads():
+    from itertools import combinations
+    primals = json.loads((CERTS / "primals_exact.json").read_text(encoding="utf-8"))
+    ing_v = vzf.ING_H15
+    cmis = [
+        vzf.cmi4(1, 2, 4), vzf.cmi4(1, 2, 8), vzf.cmi4(1, 4, 2), vzf.cmi4(2, 4, 1),
+        vzf.cmi4(1, 8, 2), vzf.cmi4(2, 8, 1), vzf.cmi4(4, 8, 1), vzf.cmi4(4, 8, 2),
+    ]
+    for key, m_core in [("primal_sj6_csirmaz", 6), ("primal_sj11_csirmaz", 6), ("primal_fig8_csirmaz", 7)]:
+        pr = primals[key]
+        vals, sc, full = pr["values"], pr["scale"], (1 << m_core) - 1
+        min_slack = 10**9
+        for q in combinations(range(m_core), 4):
+            s_tup = [sum(1 << x for x in q if x != q[k]) for k in range(4)]
+            h15 = []
+            for t in range(1, 16):
+                inter = full
+                for b in range(4):
+                    if t & (1 << b):
+                        inter &= s_tup[b]
+                h15.append(vals[inter] + (m_core - bin(inter).count("1")) * sc)
+            for p_perm in permutations(range(4)):
+                ing = sum(h15[i] * vzf.perm_h15(ing_v, p_perm)[i] for i in range(15))
+                if ing < 0:
+                    min_cmi = min(sum(h15[i] * vzf.perm_h15(cm, p_perm)[i] for i in range(15)) for cm in cmis)
+                    min_slack = min(min_slack, 23 * min_cmi + 8 * ing)
+        assert min_slack == 0
