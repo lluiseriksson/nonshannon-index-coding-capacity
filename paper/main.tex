@@ -51,10 +51,10 @@ We establish new algebraically certified non-Shannon outer bounds and explicit b
 &+ 2\,I(B;C\mid A) + 3\,I(A;D\mid B) + 3\,I(B;D\mid A) \ge 0.
 \end{align*}
 On the canonical symmetric V\'amos ray $v_\alpha$, inequality~$(\star)$ enforces $\alpha \ge 29/53 \approx 0.547170$, strictly sharpening the ray bounds of Zhang--Yeung~($6/11$, $\rho=3$), the entire first infinite family of Mat\'u\v{s}~(2007) for all $s \ge 1$ ($\rho_{\mathrm{Mat}}(s) = 3 + (s-1)^2/s \ge 3$), and the union of all three published 4-variable non-Shannon catalogues---DFZ~(2011), Csirmaz~(2013), and Csirmaz~(2016)---comprising $478$ distinct $S_4$-orbits ($913$ listed entries, $11{,}052$ permuted inequalities; exact optimum $47/86$, $\rho = 23/8$, attained by Csirmaz~\#163 / DFZ~\#82). Second, in the Shannon-plus-copy linear relaxation, deleting the single variable $C''$ of \code{S9A} that never appears in Step~3's conditioning set collapses the ray lower bound from at least $29/53$ back to exactly $6/11$ (the Zhang--Yeung bound). Third, applying~$(\star)$ to zero-error index coding (allowing arbitrary nonlinear, arbitrary-blocklength, and randomized encoders, as well as vanishing-error capacity via Fano's inequality) improves the standing outer bounds recorded in Sun and Jafar~(2015) and the Capacity Atlas~(2026) on all three benchmarks:
-$\Csym(\text{\code{SJ6-GC}}) \le 53/135$ (improving $11/28$ and the all-$15$-core-quads catalogue limit $86/219$),
+$\Csym(\text{\code{SJ6-GC}}) \le 53/135$ (improving $11/28$ and the all-$15$-core-quads catalogue barrier $86/219$),
 $\Csym(\text{\code{SJ11}}) \le 298/759$ via strict two-block synergy between~$(\star)$ and Csirmaz~\#163 (whereas on all $15$ four-message core quads, $(\star)$ alone stops at $11/28$ and all $11{,}052$ catalogue inequalities stop at $86/219$), and
-$\Csym(\text{\code{SJ-Fig8}}) \le 63/160$ (improving $13/33$ and the all-$35$-core-quads catalogue limit $102/259$).
-Fourth, strengthening Sun and Jafar's large-field schemes, we construct explicit binary ($\F_2$) vector-linear codes achieving the linear capacities $5/13$ (\code{SJ6-GC}, \code{SJ11}) and $7/18$ (\code{SJ-Fig8}). All copy-lemma proofs (both $(\star)$ and Csirmaz~\#163), all six nonlinear and linear converses, all binary precoding matrices, and all primal barrier witnesses are reproduced verbatim in Appendices~\ref{app:f2}--\ref{app:s8-primal}, backed by a stdlib-only zero-float verifier and a pure-\code{Init} Lean~4.36.0 algebraic formalization ($16$ audited theorems, zero \code{sorry}, zero \code{native\_decide}, standard axioms only).
+$\Csym(\text{\code{SJ-Fig8}}) \le 63/160$ (improving $13/33$ and the all-$35$-core-quads catalogue barrier $102/259$).
+Fourth, strengthening Sun and Jafar's large-field schemes, we construct explicit binary ($\F_2$) vector-linear codes achieving the linear capacities $5/13$ (\code{SJ6-GC}, \code{SJ11}) and $7/18$ (\code{SJ-Fig8}). All copy-lemma proofs (both $(\star)$ and Csirmaz~\#163), all six nonlinear and linear converses, all binary precoding matrices, all primal barrier witnesses, and all $478$ canonical catalogue orbit representatives are reproduced verbatim in Appendices~\ref{app:f2}--\ref{app:orbits}, backed by a stdlib-only zero-float verifier and a pure-\code{Init} Lean~4.36.0 algebraic formalization ($16$ audited theorems, zero \code{sorry}, zero \code{native\_decide}, standard axioms only).
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -69,9 +69,9 @@ In the Capacity Atlas~\cite{CapacityAtlas2026}, \code{SJ6-GC} and \code{SJ11} re
 
 \subsection{Related Work}\label{sec:related}
 
-Non-Shannon inequalities in four random variables are known to be infinitely many~\cite{Matus2007}, and extensive computer-assisted catalogues have been compiled by Dougherty, Freiling, and Zeger~(DFZ)~\cite{DFZ2011} (214 inequalities) and Csirmaz~\cite{Csirmaz2013,Csirmaz2016} (435 inequalities in Appendix~B of the 2013 preprint and 264 inequalities in Appendix~B of the 2016 journal article). Rather than restricting to pre-tabulated 4-variable inequalities, several lines of work apply the Copy Lemma directly inside target linear programs: G\"urp\i nar and Romashchenko~\cite{GurpinarRomashchenko2019} formalized the paradigm of applying copy-lemma constraints directly to information-theoretic applications without passing through catalogued inequalities; in secret sharing for V\'amos-matroid ports and small access structures, Metcalf-Burton~\cite{MetcalfBurton2011}, Farr\`as, Kaced, Mart\'in, and Padr\'o~\cite{FarrasEtAl2020}, and Bamiloshin, Ben-Efraim, Farr\`as, and Padr\'o~\cite{BamiloshinEtAl2021} applied copy-lemma and common-information LPs directly to V\'amos-type polymatroids; in graph guessing games (closely tied to multiple-unicast index coding), Baber, Christofides, Dang, Riis, and Vaughan~\cite{BaberEtAl2017} established the necessity of non-Shannon inequalities; and recently Jiang~\cite{Jiang2026} showed on the universal Ingleton score problem that higher-variable copy cones yield sharper bounds than published 4-variable tables.
+Non-Shannon inequalities in four random variables are known to be infinitely many~\cite{Matus2007}, and extensive computer-assisted catalogues have been compiled by Dougherty, Freiling, and Zeger~(DFZ)~\cite{DFZ2011} (214 inequalities) and Csirmaz~\cite{Csirmaz2013,Csirmaz2016} (435 inequalities in Appendix~B of the 2013 preprint and 264 inequalities in Appendix~B of the 2016 journal article). Rather than restricting to pre-tabulated 4-variable inequalities, several lines of work apply the Copy Lemma directly inside target linear programs: G\"urp\i nar and Romashchenko~\cite{GurpinarRomashchenko2019} formalized the paradigm of applying copy-lemma constraints directly to information-theoretic applications without passing through catalogued inequalities; in secret sharing for V\'amos-matroid ports and small access structures, Metcalf-Burton~\cite{MetcalfBurton2011}, Farr\`as, Kaced, Mart\'in, and Padr\'o~\cite{FarrasEtAl2020}, and Bamiloshin, Ben-Efraim, Farr\`as, and Padr\'o~\cite{BamiloshinEtAl2021} applied copy-lemma and common-information LPs directly to V\'amos-type polymatroids; in index coding and graph guessing games, Blasiak, Kleinberg, and Lubetzky~\cite{BlasiakEtAl2013} and Baber, Christofides, Dang, Riis, and Vaughan~\cite{BaberEtAl2017} established non-Shannon and non-linear phenomena (see Arbabjolfaei and Kim~\cite{ArbabjolfaeiKim2018} for a comprehensive survey of index coding); and recently Jiang~\cite{Jiang2026} showed on the universal Ingleton score problem that higher-variable copy cones yield sharper bounds than published 4-variable tables.
 
-In this work, we uncover an analogous phenomenon for the balanced Ingleton-to-CMI ratio governing V\'amos-type index coding, and we address four concrete theoretical and computational questions with explicit certificates. While the numerical tightenings on the three Sun--Jafar outer bounds are modest ($\approx 1.9\text{--}2.6 \times 10^{-4}$ over Zhang--Yeung and $0.7\text{--}1.0 \times 10^{-4}$ over the published-catalogue core-quads limits) and the exact nonlinear capacities remain open, our results isolate a strictly sharper 4-variable inequality absent from the three published catalogues, exhibit two structural effects in copy-lemma LP relaxations (catalytic auxiliary-variable collapse and two-block synergy), establish exact binary ($\F_2$) linear achievability, and deliver fully self-contained exact rational and Lean~4.36.0 certificates.
+In this work, we uncover an analogous phenomenon for the balanced Ingleton-to-CMI ratio governing V\'amos-type index coding, and we address four concrete theoretical and computational questions with explicit certificates. While the numerical tightenings on the three Sun--Jafar outer bounds are modest ($\approx 1.9\text{--}2.6 \times 10^{-4}$ over Zhang--Yeung and $0.7\text{--}1.0 \times 10^{-4}$ over the published-catalogue core-quads limits) and the exact nonlinear capacities remain open, our results extract a strictly sharper 4-variable inequality $(\star)$ from a simplified variant of a known 9-variable copy cone (absent from the three published catalogues; note that DFZ~\cite{DFZ2011} also records infinite families beyond Mat\'u\v{s}'s first family that we do not compare on $v_\alpha$), exhibit two structural effects in copy-lemma LP relaxations (catalytic auxiliary-variable collapse and two-block synergy), establish exact binary ($\F_2$) linear achievability, and deliver fully self-contained exact rational and Lean~4.36.0 certificates.
 
 \subsection{Main Contributions}\label{sec:contributions}
 
@@ -118,7 +118,7 @@ Ratio $\rho = \frac{\sum c_j}{k}$ ($\le$) & $\infty$ & $3.0000$ & $\frac{23}{8} 
 
 For $n$ jointly distributed discrete random variables $(X_0,\dots,X_{n-1})$ with Shannon joint entropy $h(S) := H(X_S)$ for $S \subseteq \{0,\dots,n-1\}$ (identifying subsets with bitmasks $m \in \{0,\dots,2^n-1\}$ and setting $h(\emptyset)=0$), the Shannon polymatroid cone $\Gamma_n$ is defined by top monotonicity $h(N) \ge h(N \setminus \{i\})$ ($N := \{0,\dots,n-1\}$) and elemental submodularity $h(S \cup \{i\}) + h(S \cup \{j\}) - h(S) - h(S \cup \{i,j\}) \ge 0$ for all $i < j$ and $S \cap \{i,j\} = \emptyset$. Let $\Gamma_n^*$ denote the entropic region and $\overline{\Gamma}_n^*$ its topological closure in $\R^{2^n - 1}$.
 
-A linear information inequality $\sum_{\emptyset \neq t \subseteq \{0,\dots,n-1\}} a_t h(t) \ge 0$ is called \emph{balanced} (in Chan's per-variable sense) if for every variable $x \in \{0,\dots,n-1\}$ we have $\sum_{t \ni x} a_t = 0$. Every balanced inequality evaluates to zero on any tuple of mutually independent random variables; moreover, any linear combination of conditional mutual informations and the Ingleton functional---in particular, every inequality of the Ingleton-CMI form~\eqref{eq:cs-form}---is automatically balanced per variable and also satisfies $\sum_{t \neq \emptyset} a_t = 0$ (since each constituent CMI and $\Ing$ has zero total coefficient sum).
+A linear information inequality $\sum_{\emptyset \neq t \subseteq \{0,\dots,n-1\}} a_t h(t) \ge 0$ is called \emph{balanced} (in Chan's per-variable sense~\cite{Chan2003}) if for every variable $x \in \{0,\dots,n-1\}$ we have $\sum_{t \ni x} a_t = 0$. Every balanced inequality evaluates to zero on any tuple of mutually independent random variables; moreover, any linear combination of conditional mutual informations and the Ingleton functional---in particular, every inequality of the Ingleton-CMI form~\eqref{eq:cs-form}---is automatically balanced per variable and also satisfies $\sum_{t \neq \emptyset} a_t = 0$ (since each constituent CMI and $\Ing$ has zero total coefficient sum).
 
 For four random variables $(A,B,C,D)$ (indexed by bits $0,1,2,3$), the mutual information is $I(X;Y) = h(X)+h(Y)-h(XY)$, the conditional mutual information is $I(X;Y\mid Z) = h(XZ)+h(YZ)-h(XYZ)-h(Z)$, and the Ingleton functional is
 \begin{equation}\label{eq:ing}
@@ -246,7 +246,7 @@ Consequently, $(\star)$ lies strictly outside the convex conic hull of the Shann
 \end{theorem}
 
 \begin{proof}
-On $86 \cdot v_{47/86}$, direct check over all $24$ permutations confirms $\Ing \ge -23$ and every CMI $\ge 8$. Rewriting each DFZ~(2011) entry in Ingleton-plus-CMI form (every DFZ entry has $a = h$, $b \ge a$, $e \ge a$, yielding $k = a$ and $\sum c_j = (b-a)+c+d+(e-a)+f+g+i$), every one of the $913$ entries ($478$ distinct $S_4$-orbits) satisfies $8\sum_{j=1}^8 c_j \ge 23 k$, whence every permutation evaluates to $\ge -23k + 8\sum c_j \ge 0$. By contrast, $(\star)$ evaluates to $5(-23) + 14(8) = -115 + 112 = -3 < 0$. Verified across all $11{,}052$ permuted inequalities in \path{verify_zero_float.py} and formalized across all $913$ listed entries in Lean~4.36.0 (\path{vamos_47_86_separates_all_three_catalogues}).
+On $86 \cdot v_{47/86}$, direct check over all $24$ permutations confirms $\Ing \ge -23$ and every CMI $\ge 8$. Rewriting each DFZ~(2011) entry in Ingleton-plus-CMI form (every DFZ entry has $a = h$, $b \ge a$, $e \ge a$, yielding $k = a$ and $\sum c_j = (b-a)+c+d+(e-a)+f+g+i$), every one of the $913$ entries ($478$ distinct $S_4$-orbits) satisfies $8\sum_{j=1}^8 c_j \ge 23 k$, whence every permutation evaluates to $\ge -23k + 8\sum c_j \ge 0$. By contrast, $(\star)$ evaluates to $5(-23) + 14(8) = -115 + 112 = -3 < 0$. All $478$ canonical orbit tuples $[k; c_1,\dots,c_8]$ are reproduced verbatim in Appendix~\ref{app:orbits}; the full set of $11{,}052$ permuted inequalities is verified in \path{verify_zero_float.py} and formalized across all $913$ listed entries in Lean~4.36.0 (\path{vamos_47_86_separates_all_three_catalogues}).
 \end{proof}
 
 \begin{remark}[Exploratory higher-variable plateau]
@@ -411,7 +411,7 @@ k\,\Ing + \sum_{j=1}^8 c_j\,\mathrm{CMI}_j \ge k\,\Ing + \Bigl(\sum_{j=1}^8 c_j\
 \]
 \end{proof}
 
-Each of the three exact integer witnesses in Tables~\ref{tab:sj6-cat-witness}--\ref{tab:fig8-cat-witness} has $\Ing < 0$ on exactly four orientations (the four V\'amos orientations of $Y_{\mathrm{core}}$) and satisfies $23 \min_j \mathrm{CMI}_j + 8\,\Ing \ge 0$ with exact minimum $0$ across all core quads and permutations, so Proposition~\ref{prop:ratio-dom} certifies all three barrier halves directly from the printed witnesses without external catalogue files. As an independent sanity check, on $Y_{\mathrm{core}}$ the convex quadratic Mat\'u\v{s} functional $Q(s)$ satisfies $\min Q(1) = 1$ and $\min(Q(2)-Q(1)) = 9$, while across all $15$ (resp.\ $35$) core quads $\min Q(1) = 0$ and $\min(Q(2)-Q(1)) = 0$, confirming $Q(s) \ge 0$ for all $s \ge 1$ on every core quad.
+Each of the three exact integer witnesses in Tables~\ref{tab:sj6-cat-witness}--\ref{tab:fig8-cat-witness} has $\Ing < 0$ on exactly four orientations (the four V\'amos orientations of $Y_{\mathrm{core}}$) and satisfies $23 \min_j \mathrm{CMI}_j + 8\,\Ing \ge 0$ with exact minimum $0$ across all core quads and permutations, so Proposition~\ref{prop:ratio-dom} certifies all three barrier halves directly from the printed witnesses without external catalogue files. As an independent sanity check, on $Y_{\mathrm{core}}$ the convex quadratic Mat\'u\v{s} functional $M_{\mathrm{Mat}}(s)$ satisfies $\min M_{\mathrm{Mat}}(1) = 1$ and $\min(M_{\mathrm{Mat}}(2)-M_{\mathrm{Mat}}(1)) = 9$, while across all $15$ (resp.\ $35$) core quads $\min M_{\mathrm{Mat}}(1) = 0$ and $\min(M_{\mathrm{Mat}}(2)-M_{\mathrm{Mat}}(1)) = 0$, confirming $M_{\mathrm{Mat}}(s) \ge 0$ for all $s \ge 1$ on every core quad.
 
 \begin{theorem}[New nonlinear converse for \code{SJ6-GC}]\label{thm:sj6}
 Let \code{SJ6-GC} be the $6$-message, $10$-receiver groupcast index-coding instance~\cite[Fig.~5 and Thm.~4]{SunJafar2015} (see also~\cite{CapacityAtlas2026}) with $M_{\mathrm{core}} = \{0,\dots,5\}$, demanded messages $(1,1,2,3,4,5,6,6,6,6)$, and $1$-based interferer sets
@@ -476,7 +476,7 @@ A binary vector-linear code of rate $k/n$ broadcasts $y = \bigoplus_{i=1}^m V_i 
 \begin{equation}\label{eq:f2-cond}
 D_r V_{d_r} = I_k \pmod{2} \qquad\text{and}\qquad D_r V_j = 0 \pmod{2}\quad \forall j \in \mathcal{I}_r,
 \end{equation}
-which holds if and only if $\mathrm{rank}[V_{d_r} \mid V_{\mathcal{I}_r}] = k + \mathrm{rank}(V_{\mathcal{I}_r})$ over $\F_2$.
+and a left-inverse decoder $D_r \in \F_2^{k\times n}$ satisfying~\eqref{eq:f2-cond} exists if and only if $\mathrm{rank}[V_{d_r} \mid V_{\mathcal{I}_r}] = k + \mathrm{rank}(V_{\mathcal{I}_r})$ over $\F_2$.
 
 \begin{theorem}[Binary $\F_2$ vector-linear achievability for all three Sun--Jafar instances]\label{thm:binary}
 Over the binary field $\F_2$:
@@ -580,14 +580,23 @@ Two open problems remain. First, while $(\star)$ improves upon all $478$ distinc
 \bibitem{AhlswedeKorner2006}
 R.~Ahlswede and J.~K\"orner, \emph{On common information and related characteristics of correlated information sources}, in \emph{General Theory of Information Transfer and Combinatorics}, LNCS \textbf{4123}, Springer, pp.~664--677, 2006 (preprint 1974).
 
+\bibitem{ArbabjolfaeiKim2018}
+F.~Arbabjolfaei and Y.-H.~Kim, \emph{Fundamentals of Index Coding}, Foundations and Trends in Communications and Information Theory \textbf{14}(3--4), 163--346, 2018.
+
 \bibitem{BaberEtAl2017}
 R.~Baber, D.~Christofides, A.~N.~Dang, S.~Riis, and E.~R.~Vaughan, \emph{Graph guessing games and non-Shannon information inequalities}, IEEE Trans.\ Inf.\ Theory \textbf{63}(7), 4257--4267, July 2017 (arXiv:1410.8349).
 
 \bibitem{BamiloshinEtAl2021}
 M.~Bamiloshin, A.~Ben-Efraim, O.~Farr\`as, and C.~Padr\'o, \emph{Common information, matroid representation, and secret sharing for matroid ports}, Designs, Codes and Cryptography \textbf{89}, 143--166, 2021 (arXiv:2002.08108).
 
+\bibitem{BlasiakEtAl2013}
+A.~Blasiak, R.~Kleinberg, and E.~Lubetzky, \emph{Broadcasting with side information: Bounding and approximating the broadcast rate}, IEEE Trans.\ Inf.\ Theory \textbf{59}(9), 5811--5823, September 2013 (preliminary version in FOCS 2011).
+
 \bibitem{CapacityAtlas2026}
 T.~Ortega and The Capacity Atlas Authors, \emph{The Capacity Atlas: Open and Solved Information-Theoretic Capacity Problems}, \url{https://capacityatlas.org/}, updated August 2026.
+
+\bibitem{Chan2003}
+T.~H.~Chan, \emph{Balanced information inequalities}, IEEE Trans.\ Inf.\ Theory \textbf{49}(12), 3261--3267, December 2003.
 
 \bibitem{Csirmaz2013}
 L.~Csirmaz, \emph{Using multiobjective optimization to map the entropy region of four random variables}, arXiv:1310.4638v2 [cs.IT], October 2013 (Appendix~B: 435 four-variable non-Shannon inequalities).
@@ -1177,6 +1186,214 @@ $ 64$ & 102 & 173 & 173 & 228 & 204 & 251 & 212 & 251 & 157 & 228 & 173 & 228 & 
 $ 80$ & 204 & 259 & 220 & 259 & 212 & 259 & 220 & 259 & 204 & 259 & 220 & 259 & 212 & 259 & 220 & 259 \\
 $ 96$ & 188 & 212 & 259 & 259 & 251 & 259 & 259 & 259 & 243 & 259 & 259 & 259 & 251 & 259 & 259 & 259 \\
 $112$ & 243 & 259 & 259 & 259 & 251 & 259 & 259 & 259 & 243 & 259 & 259 & 259 & 251 & 259 & 259 & 259 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\clearpage
+\section{All 478 Distinct \texorpdfstring{$S_4$}{S4}-Orbit Representatives of the Three Published Catalogues}\label{app:orbits}
+
+Tables~\ref{tab:orbits-1}--\ref{tab:orbits-3} list all $478$ distinct $S_4$-orbit representatives across the union of DFZ~(2011, 214 entries), Csirmaz~(2013, 435 entries), and Csirmaz~(2016, 264 entries) in Ingleton-CMI form~$[k; c_1,\dots,c_8]$ (see~\eqref{eq:cs-form}), sorted by ratio $\rho = (\sum_{j=1}^8 c_j)/k$. Direct inspection confirms $8 \sum_{j=1}^8 c_j \ge 23 k$ for every orbit (with minimum $23/8$ at orbit~\#1), making Theorem~\ref{thm:catalog-sep} and the catalogue barrier halves of Proposition~\ref{prop:ratio-dom} and Theorems~\ref{thm:sj6}--\ref{thm:fig8} completely self-contained.
+
+\begin{table}[htbp]
+\centering
+\caption{Canonical $S_4$-orbit representatives \#1--\#162 (of $478$, sorted by ratio $\rho = (\sum c_j)/k$) across the union of DFZ~(2011), Csirmaz~(2013), and Csirmaz~(2016) in Ingleton-CMI form $[k; c_1,\dots,c_8]$.}
+\label{tab:orbits-1}
+\tiny
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}rl@{\hspace{0.8em}}rl@{\hspace{0.8em}}rl@{}}
+\toprule
+\# & $[k; c_1,\dots,c_8]$ & \# & $[k; c_1,\dots,c_8]$ & \# & $[k; c_1,\dots,c_8]$ \\
+\midrule
+1 & \texttt{[8;9,0,9,5,0,0,0,0]} & 55 & \texttt{[5;3,0,6,5,2,0,0,0]} & 109 & \texttt{[31;17,0,34,19,14,24,0,0]} \\
+2 & \texttt{[10;7,0,11,11,0,0,0,0]} & 56 & \texttt{[5;4,0,4,4,3,1,0,0]} & 110 & \texttt{[55;34,0,65,30,27,36,0,0]} \\
+3 & \texttt{[20;10,4,14,15,8,7,0,0]} & 57 & \texttt{[5;4,1,5,4,2,0,0,0]} & 111 & \texttt{[2;2,1,2,1,1,0,0,0]} \\
+4 & \texttt{[20;14,0,17,18,5,4,0,0]} & 58 & \texttt{[5;5,0,3,6,0,0,2,0]} & 112 & \texttt{[4;3,2,4,3,2,0,0,0]} \\
+5 & \texttt{[42;21,8,32,29,14,18,0,0]} & 59 & \texttt{[10;6,0,11,10,5,0,0,0]} & 113 & \texttt{[6;3,2,9,5,2,0,0,0]} \\
+6 & \texttt{[45;31,0,43,37,8,12,0,0]} & 60 & \texttt{[10;6,0,12,9,0,5,0,0]} & 114 & \texttt{[14;10,0,17,7,6,9,0,0]} \\
+7 & \texttt{[70;35,12,54,49,22,32,0,0]} & 61 & \texttt{[10;8,3,11,7,3,0,0,0]} & 115 & \texttt{[20;13,0,24,11,8,13,0,1]} \\
+8 & \texttt{[47;32,3,37,41,15,9,0,0]} & 62 & \texttt{[10;10,0,11,6,0,0,0,5]} & 116 & \texttt{[22;11,0,24,14,11,17,0,0]} \\
+9 & \texttt{[26;17,0,25,21,6,7,0,0]} & 63 & \texttt{[10;10,1,9,7,5,0,0,0]} & 117 & \texttt{[22;14,0,25,12,10,16,0,0]} \\
+10 & \texttt{[15;10,0,15,12,3,4,0,0]} & 64 & \texttt{[10;12,0,9,6,0,0,0,5]} & 118 & \texttt{[22;15,0,28,11,11,12,0,0]} \\
+11 & \texttt{[80;55,5,70,62,14,29,0,0]} & 65 & \texttt{[9;8,2,9,6,4,0,0,0]} & 119 & \texttt{[34;21,0,42,19,15,20,0,2]} \\
+12 & \texttt{[36;25,0,35,29,6,11,0,0]} & 66 & \texttt{[18;9,3,22,19,5,0,0,0]} & 120 & \texttt{[38;23,0,44,21,19,26,0,0]} \\
+13 & \texttt{[20;14,0,20,16,3,6,0,0]} & 67 & \texttt{[18;9,3,23,18,5,0,0,0]} & 121 & \texttt{[67;42,0,79,36,33,46,0,0]} \\
+14 & \texttt{[2;1,0,3,2,0,0,0,0]} & 68 & \texttt{[18;14,0,13,16,13,2,0,0]} & 122 & \texttt{[21;12,0,24,12,11,15,0,0]} \\
+15 & \texttt{[2;2,0,3,1,0,0,0,0]} & 69 & \texttt{[4;2,0,5,4,0,2,0,0]} & 123 & \texttt{[40;25,0,49,22,18,25,0,2]} \\
+16 & \texttt{[2;3,0,2,1,0,0,0,0]} & 70 & \texttt{[4;2,0,5,4,2,0,0,0]} & 124 & \texttt{[19;11,0,23,11,9,12,0,1]} \\
+17 & \texttt{[4;2,0,4,3,2,1,0,0]} & 71 & \texttt{[4;4,0,5,2,0,0,0,2]} & 125 & \texttt{[17;11,0,20,9,8,12,0,0]} \\
+18 & \texttt{[5;3,0,6,5,1,0,0,0]} & 72 & \texttt{[4;5,0,4,2,0,0,0,2]} & 126 & \texttt{[32;21,0,39,17,14,21,0,1]} \\
+19 & \texttt{[6;2,0,6,7,2,1,0,0]} & 73 & \texttt{[16;11,0,18,10,4,9,0,0]} & 127 & \texttt{[28;19,0,35,14,14,17,0,0]} \\
+20 & \texttt{[6;2,0,8,5,2,1,0,0]} & 74 & \texttt{[23;17,0,27,14,4,13,0,0]} & 128 & \texttt{[13;8,0,15,7,7,9,0,0]} \\
+21 & \texttt{[7;4,0,6,6,3,2,0,0]} & 75 & \texttt{[18;9,4,24,17,5,0,0,0]} & 129 & \texttt{[13;8,0,16,7,7,8,0,0]} \\
+22 & \texttt{[10;7,0,8,9,4,2,0,0]} & 76 & \texttt{[7;6,0,5,6,5,1,0,0]} & 130 & \texttt{[26;18,0,32,13,12,17,0,0]} \\
+23 & \texttt{[20;16,0,18,17,2,7,0,0]} & 77 & \texttt{[10;5,0,11,7,4,5,0,1]} & 131 & \texttt{[22;13,0,24,13,9,19,0,0]} \\
+24 & \texttt{[40;31,0,40,32,3,15,0,0]} & 78 & \texttt{[36;26,0,42,21,9,21,0,0]} & 132 & \texttt{[31;18,0,38,18,14,20,0,2]} \\
+25 & \texttt{[11;7,0,12,11,0,4,0,0]} & 79 & \texttt{[80;57,0,92,48,18,51,0,0]} & 133 & \texttt{[38;23,0,45,23,12,29,0,3]} \\
+26 & \texttt{[11;7,0,12,11,4,0,0,0]} & 80 & \texttt{[3;2,0,2,4,2,0,0,0]} & 134 & \texttt{[9;6,0,11,5,3,7,0,0]} \\
+27 & \texttt{[19;11,0,21,20,0,7,0,0]} & 81 & \texttt{[3;2,0,6,2,0,0,0,0]} & 135 & \texttt{[61;36,0,71,34,31,45,0,0]} \\
+28 & \texttt{[19;11,0,22,19,7,0,0,0]} & 82 & \texttt{[3;2,1,4,2,1,0,0,0]} & 136 & \texttt{[7;8,1,6,4,6,0,0,0]} \\
+29 & \texttt{[9;9,0,11,5,0,0,0,3]} & 83 & \texttt{[3;4,0,2,2,0,0,2,0]} & 137 & \texttt{[14;8,0,16,8,7,11,0,0]} \\
+30 & \texttt{[8;6,0,6,7,4,2,0,0]} & 84 & \texttt{[3;6,0,2,2,0,0,0,0]} & 138 & \texttt{[21;14,0,26,11,9,15,0,0]} \\
+31 & \texttt{[23;13,0,27,23,0,9,0,0]} & 85 & \texttt{[6;3,0,6,4,3,4,0,0]} & 139 & \texttt{[26;15,0,31,15,12,19,0,1]} \\
+32 & \texttt{[15;9,0,18,14,0,6,0,0]} & 86 & \texttt{[15;11,0,17,9,3,10,0,0]} & 140 & \texttt{[19;10,0,22,12,8,16,0,0]} \\
+33 & \texttt{[7;6,0,6,7,3,0,0,0]} & 87 & \texttt{[8;6,0,10,4,3,4,0,0]} & 141 & \texttt{[19;12,0,22,10,10,14,0,0]} \\
+34 & \texttt{[14;8,1,15,15,5,0,0,0]} & 88 & \texttt{[10;10,2,9,6,7,0,0,0]} & 142 & \texttt{[5;3,0,3,5,5,2,0,0]} \\
+35 & \texttt{[14;8,1,17,13,5,0,0,0]} & 89 & \texttt{[72;39,0,85,47,26,43,0,5]} & 143 & \texttt{[5;3,0,10,3,1,1,0,0]} \\
+36 & \texttt{[28;16,1,31,29,0,11,0,0]} & 90 & \texttt{[41;22,0,45,26,18,29,0,0]} & 144 & \texttt{[5;4,0,7,2,3,2,0,0]} \\
+37 & \texttt{[28;16,1,33,27,11,0,0,0]} & 91 & \texttt{[38;24,0,46,21,18,21,0,0]} & 145 & \texttt{[40;24,0,47,22,20,31,0,0]} \\
+38 & \texttt{[20;12,1,22,20,0,8,0,0]} & 92 & \texttt{[14;9,0,17,8,5,8,0,1]} & 146 & \texttt{[66;44,0,86,33,34,41,0,0]} \\
+39 & \texttt{[20;12,1,23,19,8,0,0,0]} & 93 & \texttt{[14;10,0,13,14,11,0,0,0]} & 147 & \texttt{[18;11,0,22,10,8,14,0,0]} \\
+40 & \texttt{[32;18,1,37,32,0,13,0,0]} & 94 & \texttt{[14;10,0,18,7,6,7,0,0]} & 148 & \texttt{[31;16,0,36,19,16,24,0,1]} \\
+41 & \texttt{[25;14,1,29,25,0,10,0,0]} & 95 & \texttt{[14;14,0,10,13,0,0,11,0]} & 149 & \texttt{[13;7,0,8,14,12,6,0,0]} \\
+42 & \texttt{[6;6,0,5,5,3,0,0,0]} & 96 & \texttt{[23;14,0,27,13,11,14,0,0]} & 150 & \texttt{[21;11,0,24,13,10,18,0,0]} \\
+43 & \texttt{[18;10,0,21,18,0,8,0,0]} & 97 & \texttt{[16;10,0,18,9,7,11,0,0]} & 151 & \texttt{[8;4,0,9,5,4,7,0,0]} \\
+44 & \texttt{[18;10,0,21,18,8,0,0,0]} & 98 & \texttt{[48;27,0,57,31,16,29,0,5]} & 152 & \texttt{[8;4,0,10,5,4,6,0,0]} \\
+45 & \texttt{[18;18,0,21,10,0,0,0,8]} & 99 & \texttt{[9;6,0,12,5,3,5,0,0]} & 153 & \texttt{[35;37,0,30,23,0,0,37,0]} \\
+46 & \texttt{[18;21,0,18,10,0,0,0,8]} & 100 & \texttt{[20;13,0,25,11,8,11,0,1]} & 154 & \texttt{[62;36,0,77,35,30,47,0,0]} \\
+47 & \texttt{[24;13,3,28,25,7,0,0,0]} & 101 & \texttt{[40;25,0,44,24,14,31,0,0]} & 155 & \texttt{[74;44,0,91,41,36,57,0,0]} \\
+48 & \texttt{[24;13,3,29,24,7,0,0,0]} & 102 & \texttt{[31;17,0,37,20,11,19,0,3]} & 156 & \texttt{[11;8,0,14,5,6,7,0,0]} \\
+49 & \texttt{[24;14,1,28,23,0,10,0,0]} & 103 & \texttt{[11;7,0,13,6,5,7,0,0]} & 157 & \texttt{[14;7,0,17,9,6,12,0,0]} \\
+50 & \texttt{[24;16,0,17,24,13,6,0,0]} & 104 & \texttt{[40;21,0,44,25,19,30,0,0]} & 158 & \texttt{[23;24,0,20,15,0,0,25,0]} \\
+51 & \texttt{[11;6,1,12,12,4,0,0,0]} & 105 & \texttt{[40;23,0,47,25,14,27,0,3]} & 159 & \texttt{[26;16,0,31,14,13,21,0,0]} \\
+52 & \texttt{[11;6,1,14,10,4,0,0,0]} & 106 & \texttt{[23;13,0,25,14,10,18,0,0]} & 160 & \texttt{[3;1,0,5,5,0,0,0,0]} \\
+53 & \texttt{[21;11,2,24,23,0,7,0,0]} & 107 & \texttt{[27;15,0,32,17,10,18,0,2]} & 161 & \texttt{[3;4,1,4,1,1,0,0,0]} \\
+54 & \texttt{[5;2,0,7,4,1,2,0,0]} & 108 & \texttt{[58;44,0,78,27,26,27,0,0]} & 162 & \texttt{[3;5,0,5,1,0,0,0,0]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[htbp]
+\centering
+\caption{Canonical $S_4$-orbit representatives \#163--\#324 (of $478$, sorted by ratio $\rho = (\sum c_j)/k$) across the union of DFZ~(2011), Csirmaz~(2013), and Csirmaz~(2016) in Ingleton-CMI form $[k; c_1,\dots,c_8]$.}
+\label{tab:orbits-2}
+\tiny
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}rl@{\hspace{0.8em}}rl@{\hspace{0.8em}}rl@{}}
+\toprule
+\# & $[k; c_1,\dots,c_8]$ & \# & $[k; c_1,\dots,c_8]$ & \# & $[k; c_1,\dots,c_8]$ \\
+\midrule
+163 & \texttt{[6;2,0,6,5,4,5,0,0]} & 217 & \texttt{[2;1,0,3,1,0,0,3,0]} & 271 & \texttt{[4;5,4,3,2,4,0,0,0]} \\
+164 & \texttt{[6;3,0,8,4,2,4,0,1]} & 218 & \texttt{[2;2,0,1,2,3,0,0,0]} & 272 & \texttt{[6;3,2,3,0,12,7,0,0]} \\
+165 & \texttt{[6;3,0,8,4,2,5,0,0]} & 219 & \texttt{[2;2,0,2,1,0,0,3,0]} & 273 & \texttt{[8;9,2,7,4,0,2,12,0]} \\
+166 & \texttt{[6;4,0,8,3,3,4,0,0]} & 220 & \texttt{[3;1,1,4,5,1,0,0,0]} & 274 & \texttt{[8;11,1,6,4,14,0,0,0]} \\
+167 & \texttt{[6;6,0,6,3,4,3,0,0]} & 221 & \texttt{[3;1,1,5,4,1,0,0,0]} & 275 & \texttt{[13;24,4,22,3,6,0,0,0]} \\
+168 & \texttt{[9;7,0,13,4,4,5,0,0]} & 222 & \texttt{[3;2,0,4,2,0,0,4,0]} & 276 & \texttt{[24;27,15,24,0,33,11,0,0]} \\
+169 & \texttt{[9;10,3,7,5,8,0,0,0]} & 223 & \texttt{[3;3,0,6,1,1,1,0,0]} & 277 & \texttt{[42;45,24,42,0,60,22,0,0]} \\
+170 & \texttt{[12;7,0,14,7,5,11,0,0]} & 224 & \texttt{[3;4,0,2,2,4,0,0,0]} & 278 & \texttt{[5;8,3,8,1,3,0,0,0]} \\
+171 & \texttt{[15;11,0,20,7,7,10,0,0]} & 225 & \texttt{[4;1,0,5,4,3,3,0,0]} & 279 & \texttt{[5;9,2,9,1,2,0,0,0]} \\
+172 & \texttt{[21;12,0,26,12,10,16,0,1]} & 226 & \texttt{[4;1,0,7,6,1,1,0,0]} & 280 & \texttt{[3;3,1,2,2,0,1,5,0]} \\
+173 & \texttt{[21;12,0,26,12,10,17,0,0]} & 227 & \texttt{[4;3,1,3,4,5,0,0,0]} & 281 & \texttt{[3;3,1,3,1,1,0,5,0]} \\
+174 & \texttt{[24;16,0,31,12,12,17,0,0]} & 228 & \texttt{[4;3,4,5,2,2,0,0,0]} & 282 & \texttt{[3;3,2,5,1,3,0,0,0]} \\
+175 & \texttt{[27;16,0,33,15,13,22,0,0]} & 229 & \texttt{[6;7,0,4,4,1,1,7,0]} & 283 & \texttt{[3;3,3,5,1,2,0,0,0]} \\
+176 & \texttt{[40;23,0,51,23,18,29,0,3]} & 230 & \texttt{[6;8,0,9,2,2,3,0,0]} & 284 & \texttt{[6;11,3,2,9,3,0,0,0]} \\
+177 & \texttt{[22;13,0,27,13,8,19,0,1]} & 231 & \texttt{[8;2,0,14,13,2,1,0,0]} & 285 & \texttt{[9;9,4,8,0,15,6,0,0]} \\
+178 & \texttt{[35;22,0,45,19,15,28,0,0]} & 232 & \texttt{[12;13,0,9,9,0,0,17,0]} & 286 & \texttt{[18;6,1,47,27,3,0,0,0]} \\
+179 & \texttt{[16;10,0,20,9,6,14,0,0]} & 233 & \texttt{[18;12,0,26,9,8,17,0,0]} & 287 & \texttt{[42;45,21,42,0,63,25,0,0]} \\
+180 & \texttt{[46;28,0,62,25,22,33,0,0]} & 234 & \texttt{[12;10,11,14,5,9,0,0,0]} & 288 & \texttt{[7;2,3,16,10,2,0,0,0]} \\
+181 & \texttt{[10;6,0,13,6,3,9,0,0]} & 235 & \texttt{[9;16,2,12,3,4,0,0,0]} & 289 & \texttt{[7;12,2,8,1,8,2,0,0]} \\
+182 & \texttt{[27;29,0,23,17,0,0,31,0]} & 236 & \texttt{[18;12,0,30,9,8,15,0,0]} & 290 & \texttt{[4;1,1,9,7,1,0,0,0]} \\
+183 & \texttt{[34;20,0,44,19,16,25,0,2]} & 237 & \texttt{[7;8,5,6,3,7,0,0,0]} & 291 & \texttt{[4;5,0,8,1,2,3,0,0]} \\
+184 & \texttt{[14;8,2,10,5,20,7,0,0]} & 238 & \texttt{[12;4,0,25,18,3,0,0,0]} & 292 & \texttt{[4;5,0,8,1,3,2,0,0]} \\
+185 & \texttt{[21;12,0,25,12,10,19,0,0]} & 239 & \texttt{[5;1,0,8,7,3,2,0,0]} & 293 & \texttt{[4;5,1,3,2,2,0,6,0]} \\
+186 & \texttt{[11;9,0,12,7,0,0,13,0]} & 240 & \texttt{[5;2,0,11,6,2,0,0,0]} & 294 & \texttt{[16;19,9,16,0,24,8,0,0]} \\
+187 & \texttt{[33;21,0,43,18,13,28,0,0]} & 241 & \texttt{[10;8,11,12,4,7,0,0,0]} & 295 & \texttt{[14;16,7,14,0,22,8,0,0]} \\
+188 & \texttt{[19;12,0,25,10,9,15,0,0]} & 242 & \texttt{[10;13,0,16,3,5,5,0,0]} & 296 & \texttt{[5;1,0,6,6,6,5,0,0]} \\
+189 & \texttt{[27;15,0,32,16,12,26,0,0]} & 243 & \texttt{[13;11,13,16,5,10,0,0,0]} & 297 & \texttt{[28;32,13,28,0,45,17,0,0]} \\
+190 & \texttt{[4;2,0,5,4,4,0,0,0]} & 244 & \texttt{[4;1,0,6,4,2,4,0,0]} & 298 & \texttt{[6;1,0,11,11,3,3,0,0]} \\
+191 & \texttt{[4;2,2,5,4,2,0,0,0]} & 245 & \texttt{[4;5,3,5,1,3,0,0,0]} & 299 & \texttt{[6;7,2,5,3,0,2,10,0]} \\
+192 & \texttt{[4;4,0,2,5,0,0,4,0]} & 246 & \texttt{[4;6,1,2,3,1,0,4,0]} & 300 & \texttt{[30;8,0,81,48,3,6,0,0]} \\
+193 & \texttt{[8;4,0,9,5,4,8,0,0]} & 247 & \texttt{[11;18,4,16,3,6,0,0,0]} & 301 & \texttt{[2;1,0,3,1,3,2,0,0]} \\
+194 & \texttt{[36;21,0,47,21,14,29,0,3]} & 248 & \texttt{[11;20,2,18,3,4,0,0,0]} & 302 & \texttt{[2;1,3,3,1,2,0,0,0]} \\
+195 & \texttt{[21;13,0,29,12,7,18,0,0]} & 249 & \texttt{[7;9,0,12,2,3,4,0,0]} & 303 & \texttt{[3;1,3,6,3,2,0,0,0]} \\
+196 & \texttt{[17;10,0,23,10,6,14,0,1]} & 250 & \texttt{[7;9,0,12,2,4,3,0,0]} & 304 & \texttt{[3;4,0,4,1,1,1,0,4]} \\
+197 & \texttt{[17;10,0,23,10,6,15,0,0]} & 251 & \texttt{[3;3,0,5,1,1,3,0,0]} & 305 & \texttt{[4;1,0,4,4,6,5,0,0]} \\
+198 & \texttt{[13;8,0,18,7,6,10,0,0]} & 252 & \texttt{[3;3,3,3,1,3,0,0,0]} & 306 & \texttt{[4;1,0,10,9,0,0,0,0]} \\
+199 & \texttt{[22;23,0,19,14,0,0,27,0]} & 253 & \texttt{[6;5,6,6,3,6,0,0,0]} & 307 & \texttt{[4;2,2,11,3,2,0,0,0]} \\
+200 & \texttt{[9;9,3,7,6,9,0,0,0]} & 254 & \texttt{[18;12,19,20,12,15,0,0,0]} & 308 & \texttt{[4;9,0,10,1,0,0,0,0]} \\
+201 & \texttt{[23;13,0,30,14,8,20,0,2]} & 255 & \texttt{[27;24,15,24,0,39,16,0,0]} & 309 & \texttt{[4;10,0,9,1,0,0,0,0]} \\
+202 & \texttt{[23;13,0,30,14,8,22,0,0]} & 256 & \texttt{[8;6,4,13,4,8,0,0,0]} & 310 & \texttt{[5;1,0,11,11,1,1,0,0]} \\
+203 & \texttt{[28;20,0,38,13,14,21,0,0]} & 257 & \texttt{[8;9,8,7,3,8,0,0,0]} & 311 & \texttt{[5;6,5,4,2,8,0,0,0]} \\
+204 & \texttt{[5;3,0,5,3,4,4,0,0]} & 258 & \texttt{[5;1,0,7,6,4,4,0,0]} & 312 & \texttt{[5;9,0,11,1,2,2,0,0]} \\
+205 & \texttt{[10;7,0,14,5,4,8,0,0]} & 259 & \texttt{[5;1,0,9,8,2,2,0,0]} & 313 & \texttt{[6;5,0,10,2,8,5,0,0]} \\
+206 & \texttt{[25;16,0,36,14,8,21,0,0]} & 260 & \texttt{[5;4,2,3,0,9,4,0,0]} & 314 & \texttt{[6;5,0,10,2,9,4,0,0]} \\
+207 & \texttt{[34;20,0,50,19,16,25,0,0]} & 261 & \texttt{[5;4,5,6,2,5,0,0,0]} & 315 & \texttt{[7;1,0,12,12,5,5,0,0]} \\
+208 & \texttt{[6;7,0,10,2,2,2,0,0]} & 262 & \texttt{[10;2,0,18,17,4,3,0,0]} & 316 & \texttt{[8;2,0,22,13,1,2,0,0]} \\
+209 & \texttt{[18;20,0,31,6,6,6,0,0]} & 263 & \texttt{[12;10,5,8,0,21,9,0,0]} & 317 & \texttt{[8;9,3,7,0,15,6,0,0]} \\
+210 & \texttt{[7;7,3,6,4,7,0,0,0]} & 264 & \texttt{[12;12,9,12,0,15,5,0,0]} & 318 & \texttt{[10;2,0,23,16,3,6,0,0]} \\
+211 & \texttt{[16;12,0,24,7,8,11,0,0]} & 265 & \texttt{[19;13,21,21,12,17,0,0,0]} & 319 & \texttt{[11;12,0,28,3,7,5,0,0]} \\
+212 & \texttt{[9;3,0,8,13,9,2,0,0]} & 266 & \texttt{[54;48,27,48,0,81,35,0,0]} & 320 & \texttt{[22;26,9,22,0,39,15,0,0]} \\
+213 & \texttt{[9;6,6,12,5,6,0,0,0]} & 267 & \texttt{[7;5,7,10,3,6,0,0,0]} & 321 & \texttt{[22;4,0,53,38,7,10,0,0]} \\
+214 & \texttt{[9;10,6,8,4,7,0,0,0]} & 268 & \texttt{[9;7,6,14,4,9,0,0,0]} & 322 & \texttt{[20;4,0,51,34,5,8,0,0]} \\
+215 & \texttt{[11;7,0,16,6,4,10,0,0]} & 269 & \texttt{[4;3,0,4,2,1,1,7,0]} & 323 & \texttt{[9;8,0,15,3,15,5,0,0]} \\
+216 & \texttt{[17;12,0,26,8,8,13,0,0]} & 270 & \texttt{[4;5,1,3,2,7,0,0,0]} & 324 & \texttt{[6;1,0,8,8,7,7,0,0]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[htbp]
+\centering
+\caption{Canonical $S_4$-orbit representatives \#325--\#478 (of $478$, sorted by ratio $\rho = (\sum c_j)/k$) across the union of DFZ~(2011), Csirmaz~(2013), and Csirmaz~(2016) in Ingleton-CMI form $[k; c_1,\dots,c_8]$.}
+\label{tab:orbits-3}
+\tiny
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}rl@{\hspace{0.8em}}rl@{\hspace{0.8em}}rl@{}}
+\toprule
+\# & $[k; c_1,\dots,c_8]$ & \# & $[k; c_1,\dots,c_8]$ & \# & $[k; c_1,\dots,c_8]$ \\
+\midrule
+325 & \texttt{[6;1,0,12,10,3,5,0,0]} & 377 & \texttt{[4;7,0,7,1,1,7,0,0]} & 429 & \texttt{[12;9,0,29,4,17,17,0,0]} \\
+326 & \texttt{[6;1,0,13,12,2,3,0,0]} & 378 & \texttt{[4;7,0,7,1,2,6,0,0]} & 430 & \texttt{[12;9,0,29,4,18,16,0,0]} \\
+327 & \texttt{[6;1,0,13,13,2,2,0,0]} & 379 & \texttt{[29;19,0,70,12,30,36,0,0]} & 431 & \texttt{[12;9,0,34,4,17,12,0,0]} \\
+328 & \texttt{[6;1,0,14,11,2,3,0,0]} & 380 & \texttt{[6;1,0,7,7,10,10,0,0]} & 432 & \texttt{[12;9,0,34,4,18,11,0,0]} \\
+329 & \texttt{[6;7,2,5,0,12,5,0,0]} & 381 & \texttt{[6;1,0,16,16,1,1,0,0]} & 433 & \texttt{[33;25,0,99,11,46,28,0,0]} \\
+330 & \texttt{[18;4,0,51,30,3,6,0,0]} & 382 & \texttt{[9;1,0,18,18,8,8,0,0]} & 434 & \texttt{[33;25,0,99,11,47,27,0,0]} \\
+331 & \texttt{[4;1,2,9,6,3,0,0,0]} & 383 & \texttt{[9;1,0,19,19,7,7,0,0]} & 435 & \texttt{[30;23,0,91,10,44,23,0,0]} \\
+332 & \texttt{[4;3,1,2,0,10,5,0,0]} & 384 & \texttt{[13;9,0,37,5,16,10,0,0]} & 436 & \texttt{[19;13,0,56,7,30,15,0,0]} \\
+333 & \texttt{[4;4,6,4,1,6,0,0,0]} & 385 & \texttt{[15;10,0,41,6,21,11,0,0]} & 437 & \texttt{[21;14,0,60,8,36,16,0,0]} \\
+334 & \texttt{[4;9,0,7,1,2,2,0,0]} & 386 & \texttt{[18;8,5,66,16,12,0,0,0]} & 438 & \texttt{[23;17,0,71,8,34,17,0,0]} \\
+335 & \texttt{[8;2,0,23,12,1,4,0,0]} & 387 & \texttt{[18;8,5,70,16,8,0,0,0]} & 439 & \texttt{[17;12,0,52,6,24,15,0,0]} \\
+336 & \texttt{[7;1,0,11,11,7,7,0,0]} & 388 & \texttt{[4;4,0,11,1,4,4,0,0]} & 440 & \texttt{[17;12,0,52,6,25,14,0,0]} \\
+337 & \texttt{[7;1,0,15,15,3,3,0,0]} & 389 & \texttt{[4;7,0,7,1,4,5,0,0]} & 441 & \texttt{[12;9,0,36,4,18,10,0,0]} \\
+338 & \texttt{[6;1,0,12,9,4,6,0,0]} & 390 & \texttt{[7;7,2,28,3,2,0,0,0]} & 442 & \texttt{[26;19,0,80,9,39,20,0,0]} \\
+339 & \texttt{[6;1,0,14,12,3,2,0,0]} & 391 & \texttt{[7;11,0,26,2,2,1,0,0]} & 443 & \texttt{[7;1,0,9,9,13,13,0,0]} \\
+340 & \texttt{[6;2,2,18,7,3,0,0,0]} & 392 & \texttt{[16;11,0,44,6,21,15,0,0]} & 444 & \texttt{[7;1,0,20,20,2,2,0,0]} \\
+341 & \texttt{[6;2,2,19,7,2,0,0,0]} & 393 & \texttt{[13;9,0,37,5,14,14,0,0]} & 445 & \texttt{[7;11,0,2,21,1,7,3,0]} \\
+342 & \texttt{[6;5,0,10,2,6,9,0,0]} & 394 & \texttt{[32;22,0,70,12,55,36,0,0]} & 446 & \texttt{[14;22,0,45,4,17,2,0,0]} \\
+343 & \texttt{[6;8,6,4,3,11,0,0,0]} & 395 & \texttt{[21;14,0,48,8,34,24,0,0]} & 447 & \texttt{[2;1,2,4,1,5,0,0,0]} \\
+344 & \texttt{[6;9,0,10,2,0,0,11,0]} & 396 & \texttt{[21;14,0,50,8,34,22,0,0]} & 448 & \texttt{[4;3,9,5,1,8,0,0,0]} \\
+345 & \texttt{[6;10,0,2,9,11,0,0,0]} & 397 & \texttt{[10;1,0,20,20,10,10,0,0]} & 449 & \texttt{[4;9,0,1,9,7,0,0,0]} \\
+346 & \texttt{[11;7,0,27,5,10,10,0,0]} & 398 & \texttt{[10;1,0,23,23,7,7,0,0]} & 450 & \texttt{[4;9,0,9,1,0,0,7,0]} \\
+347 & \texttt{[8;1,0,14,14,7,7,0,0]} & 399 & \texttt{[9;1,0,22,22,5,5,0,0]} & 451 & \texttt{[8;13,0,2,25,2,9,1,0]} \\
+348 & \texttt{[8;1,0,15,15,6,6,0,0]} & 400 & \texttt{[16;11,0,46,6,21,14,0,0]} & 452 & \texttt{[14;10,0,43,5,16,17,0,0]} \\
+349 & \texttt{[8;1,0,16,16,5,5,0,0]} & 401 & \texttt{[15;10,0,42,6,24,10,0,0]} & 453 & \texttt{[16;26,0,51,4,19,4,0,0]} \\
+350 & \texttt{[5;1,0,14,9,1,2,0,0]} & 402 & \texttt{[13;6,4,50,11,9,0,0,0]} & 454 & \texttt{[17;12,0,42,6,20,31,0,0]} \\
+351 & \texttt{[5;7,5,3,3,9,0,0,0]} & 403 & \texttt{[13;6,4,53,11,6,0,0,0]} & 455 & \texttt{[17;12,0,48,6,20,25,0,0]} \\
+352 & \texttt{[5;11,0,13,1,1,1,0,0]} & 404 & \texttt{[19;13,0,45,7,29,23,0,0]} & 456 & \texttt{[24;19,0,77,8,36,17,0,0]} \\
+353 & \texttt{[10;16,0,3,16,18,1,0,0]} & 405 & \texttt{[19;13,0,49,7,29,19,0,0]} & 457 & \texttt{[11;8,0,28,4,20,12,0,0]} \\
+354 & \texttt{[7;12,0,2,11,12,1,0,0]} & 406 & \texttt{[6;1,0,7,7,11,11,0,0]} & 458 & \texttt{[11;8,0,30,4,20,10,0,0]} \\
+355 & \texttt{[23;15,0,57,10,23,20,0,0]} & 407 & \texttt{[6;1,0,17,17,1,1,0,0]} & 459 & \texttt{[31;24,0,97,11,53,19,0,0]} \\
+356 & \texttt{[9;3,0,16,7,11,12,0,0]} & 408 & \texttt{[5;1,0,5,5,10,10,0,0]} & 460 & \texttt{[12;9,0,29,4,14,23,0,0]} \\
+357 & \texttt{[9;3,0,16,7,13,10,0,0]} & 409 & \texttt{[5;1,0,15,15,0,0,0,0]} & 461 & \texttt{[12;9,0,34,4,14,18,0,0]} \\
+358 & \texttt{[9;3,4,22,10,10,0,0,0]} & 410 & \texttt{[5;5,10,5,1,10,0,0,0]} & 462 & \texttt{[5;6,0,14,1,6,6,0,0]} \\
+359 & \texttt{[23;15,0,57,10,22,22,0,0]} & 411 & \texttt{[5;15,0,15,1,0,0,0,0]} & 463 & \texttt{[25;41,0,81,6,30,7,0,0]} \\
+360 & \texttt{[4;1,3,10,6,2,0,0,0]} & 412 & \texttt{[26;19,0,61,9,40,33,0,0]} & 464 & \texttt{[17;12,0,52,6,20,23,0,0]} \\
+361 & \texttt{[4;6,0,10,1,1,4,0,0]} & 413 & \texttt{[4;6,5,2,3,9,0,0,0]} & 465 & \texttt{[3;5,3,1,4,7,0,0,0]} \\
+362 & \texttt{[6;1,0,15,12,2,3,0,0]} & 414 & \texttt{[16;11,0,38,6,18,27,0,0]} & 466 & \texttt{[12;9,0,36,4,14,17,0,0]} \\
+363 & \texttt{[13;8,0,32,6,12,14,0,0]} & 415 & \texttt{[16;11,0,44,6,18,21,0,0]} & 467 & \texttt{[15;12,0,45,5,27,11,0,0]} \\
+364 & \texttt{[9;3,0,16,7,13,11,0,0]} & 416 & \texttt{[16;11,0,47,6,24,12,0,0]} & 468 & \texttt{[7;1,0,9,9,14,14,0,0]} \\
+365 & \texttt{[7;1,0,10,10,9,9,0,0]} & 417 & \texttt{[19;13,0,52,7,30,17,0,0]} & 469 & \texttt{[7;1,0,21,21,2,2,0,0]} \\
+366 & \texttt{[7;1,0,16,16,3,3,0,0]} & 418 & \texttt{[14;10,0,43,5,19,11,0,0]} & 470 & \texttt{[11;8,0,34,4,20,8,0,0]} \\
+367 & \texttt{[12;8,0,31,5,13,10,0,0]} & 419 & \texttt{[21;14,0,56,8,36,18,0,0]} & 471 & \texttt{[8;13,0,34,2,3,2,0,0]} \\
+368 & \texttt{[8;1,0,14,14,8,8,0,0]} & 420 & \texttt{[17;12,0,42,6,24,23,0,0]} & 472 & \texttt{[7;18,6,18,1,6,0,0,0]} \\
+369 & \texttt{[8;1,0,18,18,4,4,0,0]} & 421 & \texttt{[17;12,0,42,6,25,22,0,0]} & 473 & \texttt{[9;15,0,31,2,12,3,0,0]} \\
+370 & \texttt{[14;9,0,34,6,14,16,0,0]} & 422 & \texttt{[17;12,0,48,6,24,17,0,0]} & 474 & \texttt{[5;5,0,17,1,7,7,0,0]} \\
+371 & \texttt{[3;2,5,4,1,5,0,0,0]} & 423 & \texttt{[17;12,0,48,6,25,16,0,0]} & 475 & \texttt{[9;15,0,43,2,4,3,0,0]} \\
+372 & \texttt{[9;1,0,17,17,8,8,0,0]} & 424 & \texttt{[10;1,0,22,22,9,9,0,0]} & 476 & \texttt{[5;5,0,19,1,8,8,0,0]} \\
+373 & \texttt{[9;1,0,19,19,6,6,0,0]} & 425 & \texttt{[33;25,0,97,11,46,29,0,0]} & 477 & \texttt{[4;1,6,16,4,6,0,0,0]} \\
+374 & \texttt{[12;8,0,31,5,12,12,0,0]} & 426 & \texttt{[33;25,0,97,11,47,28,0,0]} & 478 & \texttt{[7;28,4,28,1,4,0,0,0]} \\
+375 & \texttt{[7;12,0,11,2,5,10,0,0]} & 427 & \texttt{[16;11,0,46,6,18,20,0,0]} &  &  \\
+376 & \texttt{[11;18,0,3,19,21,2,0,0]} & 428 & \texttt{[6;5,2,26,3,2,0,0,0]} &  &  \\
 \bottomrule
 \end{tabular}
 \end{table}
